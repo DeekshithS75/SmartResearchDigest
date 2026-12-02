@@ -1,0 +1,361 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="Workflows_Preferences_LoadUserPreferences" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:s="clr-namespace:SmartResearchDigest;assembly=DataService.SmartResearchDigest" xmlns:s1="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:uda="clr-namespace:UiPath.DataService.Activities;assembly=UiPath.DataService.Activities.Core" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="in_UserKey" Type="InArgument(x:String)" />
+    <x:Property Name="out_UserFound" Type="OutArgument(x:Boolean)" />
+    <x:Property Name="out_UserEmail" Type="OutArgument(x:String)" />
+    <x:Property Name="out_TimeZone" Type="OutArgument(x:String)" />
+    <x:Property Name="out_DeliveryTime" Type="OutArgument(x:String)" />
+    <x:Property Name="out_dt_SelectedSources" Type="OutArgument(sd:DataTable)" />
+    <x:Property Name="out_dt_SelectedTopics" Type="OutArgument(sd:DataTable)" />
+    <x:Property Name="out_StatusMessage" Type="OutArgument(x:String)" />
+  </x:Members>
+  <sap2010:WorkflowViewState.IdRef>ActivityBuilder_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <scg:List x:TypeArguments="x:String" Capacity="18">
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>SmartResearchDigest</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Activities</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>UiPath.DataService.Activities</x:String>
+    </scg:List>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <scg:List x:TypeArguments="AssemblyReference" Capacity="24">
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.Collections.Generic</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.DataService.Activities.Core</AssemblyReference>
+      <AssemblyReference>UiPath.DataService.Definition</AssemblyReference>
+      <AssemblyReference>DataService.SmartResearchDigest</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>GlobalVariablesT1PNoYwrqg</AssemblyReference>
+    </scg:List>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="Load User Preferences" sap:VirtualizedContainerService.HintSize="487.99999999999994,4617.333333333333" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="scg:IList(s:DigestUserProfile)" Name="profileRecords" />
+      <Variable x:TypeArguments="scg:IList(s:DigestUserSourceSelection)" Name="sourceSelections" />
+      <Variable x:TypeArguments="scg:IList(s:DigestSourceCatalog)" Name="sourceCatalogRecords" />
+      <Variable x:TypeArguments="scg:IList(s:DigestUserTopicSelection)" Name="topicSelections" />
+      <Variable x:TypeArguments="scg:IList(s:DigestTopicCatalog)" Name="topicCatalogRecords" />
+    </Sequence.Variables>
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <Assign DisplayName="Initialize user found flag" sap:VirtualizedContainerService.HintSize="488,176.66666666666666" sap2010:WorkflowViewState.IdRef="Assign_1">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:Boolean">[out_UserFound]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:Boolean">[False]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="Initialize user email" sap:VirtualizedContainerService.HintSize="488,176.66666666666666" sap2010:WorkflowViewState.IdRef="Assign_2">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[out_UserEmail]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">[""]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="Initialize user timezone" sap:VirtualizedContainerService.HintSize="488,176.66666666666666" sap2010:WorkflowViewState.IdRef="Assign_3">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[out_TimeZone]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">[""]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="Initialize delivery time" sap:VirtualizedContainerService.HintSize="488,176.66666666666666" sap2010:WorkflowViewState.IdRef="Assign_4">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[out_DeliveryTime]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">[""]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="Initialize load status" sap:VirtualizedContainerService.HintSize="488,176.66666666666666" sap2010:WorkflowViewState.IdRef="Assign_5">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[out_StatusMessage]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">["Preferences were not loaded."]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <ui:InvokeCode Code="outSources = New System.Data.DataTable(&quot;SelectedSources&quot;)&#xA;outSources.Columns.Add(&quot;SourceKey&quot;, GetType(String))&#xA;outSources.Columns.Add(&quot;WebsiteName&quot;, GetType(String))&#xA;outSources.Columns.Add(&quot;FeedUrl&quot;, GetType(String))&#xA;outSources.Columns.Add(&quot;Enabled&quot;, GetType(Boolean))&#xA;outSources.Columns.Add(&quot;IsValid&quot;, GetType(Boolean))&#xA;outSources.Columns.Add(&quot;ValidationMessage&quot;, GetType(String))&#xA;outTopics = New System.Data.DataTable(&quot;SelectedTopics&quot;)&#xA;outTopics.Columns.Add(&quot;TopicKey&quot;, GetType(String))&#xA;outTopics.Columns.Add(&quot;TopicName&quot;, GetType(String))&#xA;outTopics.Columns.Add(&quot;Enabled&quot;, GetType(Boolean))" ContinueOnError="True" DisplayName="Initialize source and topic tables" sap:VirtualizedContainerService.HintSize="488,406.6666666666667" sap2010:WorkflowViewState.IdRef="InvokeCode_1">
+      <ui:InvokeCode.Arguments>
+        <OutArgument x:TypeArguments="sd:DataTable" x:Key="outSources">[out_dt_SelectedSources]</OutArgument>
+        <OutArgument x:TypeArguments="sd:DataTable" x:Key="outTopics">[out_dt_SelectedTopics]</OutArgument>
+      </ui:InvokeCode.Arguments>
+    </ui:InvokeCode>
+    <TryCatch DisplayName="Query and assemble saved preferences" sap:VirtualizedContainerService.HintSize="488,3304.6666666666665" sap2010:WorkflowViewState.IdRef="TryCatch_1">
+      <TryCatch.Try>
+        <Sequence DisplayName="Query saved preferences" sap:VirtualizedContainerService.HintSize="486,2678" sap2010:WorkflowViewState.IdRef="Sequence_2">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <uda:QueryEntityRecords x:TypeArguments="s:DigestUserProfile" RequiredForReadInput="{x:Null}" ScopeValue="{x:Null}" SolutionEntityKey="{x:Null}" SolutionEntityName="{x:Null}" SortByField="{x:Null}" TotalRecords="{x:Null}" ContinueOnError="False" DisplayName="Find active user profile" EntityId="0f90c051-8fed-f111-91f2-000d3ab0541e" ExpansionDepth="2" sap:VirtualizedContainerService.HintSize="452,177.33333333333334" sap2010:WorkflowViewState.IdRef="QueryEntityRecords`1_1" OutputRecords="[profileRecords]" QueriedEntityId="0f90c051-8fed-f111-91f2-000d3ab0541e" Skip="0" SortAscending="True" TimeoutInMs="30000" Top="1">
+            <uda:QueryEntityRecords.FilterArguments>
+              <uda:FilterArgument FilterActivityType="{x:Null}">
+                <uda:FilterArgument.Filter>
+                  <uda:GroupFilter Index="0" Operator="AND">
+                    <uda:GroupFilter.Filters>
+                      <scg:List x:TypeArguments="uda:SimpleFilter" Capacity="2">
+                        <uda:SimpleFilter ExpressionValue="{x:Null}" FieldName="UserKey" FieldType="UiPath.DataService.Core.Models.EntityField" Operator="=" ValueIndex="0" />
+                        <uda:SimpleFilter ExpressionValue="{x:Null}" FieldName="IsActive" FieldType="UiPath.DataService.Core.Models.EntityField" Operator="Equals true" ValueIndex="1" />
+                      </scg:List>
+                    </uda:GroupFilter.Filters>
+                    <uda:GroupFilter.Groups>
+                      <scg:List x:TypeArguments="uda:GroupFilter" Capacity="0" />
+                    </uda:GroupFilter.Groups>
+                  </uda:GroupFilter>
+                </uda:FilterArgument.Filter>
+              </uda:FilterArgument>
+            </uda:QueryEntityRecords.FilterArguments>
+            <uda:QueryEntityRecords.FilterValues>
+              <scg:List x:TypeArguments="InArgument" Capacity="2">
+                <InArgument x:TypeArguments="x:String">[in_UserKey]</InArgument>
+                <InArgument x:TypeArguments="x:Boolean">[True]</InArgument>
+              </scg:List>
+            </uda:QueryEntityRecords.FilterValues>
+            <uda:QueryEntityRecords.RequiredForReadFieldNames>
+              <scg:List x:TypeArguments="x:String" Capacity="0" />
+            </uda:QueryEntityRecords.RequiredForReadFieldNames>
+          </uda:QueryEntityRecords>
+          <If Condition="[profileRecords IsNot Nothing AndAlso profileRecords.Count &gt; 0]" DisplayName="If active profile exists" sap:VirtualizedContainerService.HintSize="452,2440.6666666666665" sap2010:WorkflowViewState.IdRef="If_1">
+            <If.Then>
+              <Sequence DisplayName="Load active profile preferences" sap:VirtualizedContainerService.HintSize="450,2050" sap2010:WorkflowViewState.IdRef="Sequence_3">
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+                <Assign DisplayName="Set user found flag" sap:VirtualizedContainerService.HintSize="416,176.66666666666666" sap2010:WorkflowViewState.IdRef="Assign_6">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:Boolean">[out_UserFound]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:Boolean">[True]</InArgument>
+                  </Assign.Value>
+                </Assign>
+                <Assign DisplayName="Read profile email" sap:VirtualizedContainerService.HintSize="416,176.66666666666666" sap2010:WorkflowViewState.IdRef="Assign_7">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:String">[out_UserEmail]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:String">[If(profileRecords(0).Email Is Nothing, "", profileRecords(0).Email)]</InArgument>
+                  </Assign.Value>
+                </Assign>
+                <Assign DisplayName="Read profile timezone" sap:VirtualizedContainerService.HintSize="416,176.66666666666666" sap2010:WorkflowViewState.IdRef="Assign_8">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:String">[out_TimeZone]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:String">[If(profileRecords(0).TimeZone Is Nothing, "", profileRecords(0).TimeZone)]</InArgument>
+                  </Assign.Value>
+                </Assign>
+                <Assign DisplayName="Read preferred delivery time" sap:VirtualizedContainerService.HintSize="416,176.66666666666666" sap2010:WorkflowViewState.IdRef="Assign_9">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:String">[out_DeliveryTime]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:String">[If(profileRecords(0).DeliveryTime Is Nothing, "", profileRecords(0).DeliveryTime)]</InArgument>
+                  </Assign.Value>
+                </Assign>
+                <uda:QueryEntityRecords x:TypeArguments="s:DigestUserSourceSelection" RequiredForReadInput="{x:Null}" ScopeValue="{x:Null}" SolutionEntityKey="{x:Null}" SolutionEntityName="{x:Null}" SortByField="{x:Null}" TotalRecords="{x:Null}" ContinueOnError="False" DisplayName="Find enabled valid source selections" EntityId="3590c051-8fed-f111-91f2-000d3ab0541e" ExpansionDepth="2" sap:VirtualizedContainerService.HintSize="416,177.33333333333334" sap2010:WorkflowViewState.IdRef="QueryEntityRecords`1_2" OutputRecords="[sourceSelections]" QueriedEntityId="3590c051-8fed-f111-91f2-000d3ab0541e" Skip="0" SortAscending="True" TimeoutInMs="30000" Top="1000">
+                  <uda:QueryEntityRecords.FilterArguments>
+                    <uda:FilterArgument FilterActivityType="{x:Null}">
+                      <uda:FilterArgument.Filter>
+                        <uda:GroupFilter Index="0" Operator="AND">
+                          <uda:GroupFilter.Filters>
+                            <scg:List x:TypeArguments="uda:SimpleFilter" Capacity="3">
+                              <uda:SimpleFilter ExpressionValue="{x:Null}" FieldName="UserKey" FieldType="UiPath.DataService.Core.Models.EntityField" Operator="=" ValueIndex="0" />
+                              <uda:SimpleFilter ExpressionValue="{x:Null}" FieldName="Enabled" FieldType="UiPath.DataService.Core.Models.EntityField" Operator="Equals true" ValueIndex="1" />
+                              <uda:SimpleFilter ExpressionValue="{x:Null}" FieldName="IsValid" FieldType="UiPath.DataService.Core.Models.EntityField" Operator="Equals true" ValueIndex="2" />
+                            </scg:List>
+                          </uda:GroupFilter.Filters>
+                          <uda:GroupFilter.Groups>
+                            <scg:List x:TypeArguments="uda:GroupFilter" Capacity="0" />
+                          </uda:GroupFilter.Groups>
+                        </uda:GroupFilter>
+                      </uda:FilterArgument.Filter>
+                    </uda:FilterArgument>
+                  </uda:QueryEntityRecords.FilterArguments>
+                  <uda:QueryEntityRecords.FilterValues>
+                    <scg:List x:TypeArguments="InArgument" Capacity="3">
+                      <InArgument x:TypeArguments="x:String">[in_UserKey]</InArgument>
+                      <InArgument x:TypeArguments="x:Boolean">[True]</InArgument>
+                      <InArgument x:TypeArguments="x:Boolean">[True]</InArgument>
+                    </scg:List>
+                  </uda:QueryEntityRecords.FilterValues>
+                  <uda:QueryEntityRecords.RequiredForReadFieldNames>
+                    <scg:List x:TypeArguments="x:String" Capacity="0" />
+                  </uda:QueryEntityRecords.RequiredForReadFieldNames>
+                </uda:QueryEntityRecords>
+                <uda:QueryEntityRecords x:TypeArguments="s:DigestSourceCatalog" RequiredForReadInput="{x:Null}" ScopeValue="{x:Null}" SolutionEntityKey="{x:Null}" SolutionEntityName="{x:Null}" SortByField="{x:Null}" TotalRecords="{x:Null}" ContinueOnError="False" DisplayName="Find available source catalog records" EntityId="2290c051-8fed-f111-91f2-000d3ab0541e" ExpansionDepth="2" sap:VirtualizedContainerService.HintSize="416,177.33333333333334" sap2010:WorkflowViewState.IdRef="QueryEntityRecords`1_3" OutputRecords="[sourceCatalogRecords]" QueriedEntityId="2290c051-8fed-f111-91f2-000d3ab0541e" Skip="0" SortAscending="True" TimeoutInMs="30000" Top="1000">
+                  <uda:QueryEntityRecords.FilterArguments>
+                    <uda:FilterArgument FilterActivityType="{x:Null}">
+                      <uda:FilterArgument.Filter>
+                        <uda:GroupFilter Index="0" Operator="AND">
+                          <uda:GroupFilter.Filters>
+                            <scg:List x:TypeArguments="uda:SimpleFilter" Capacity="1">
+                              <uda:SimpleFilter ExpressionValue="{x:Null}" FieldName="IsAvailable" FieldType="UiPath.DataService.Core.Models.EntityField" Operator="Equals true" ValueIndex="0" />
+                            </scg:List>
+                          </uda:GroupFilter.Filters>
+                          <uda:GroupFilter.Groups>
+                            <scg:List x:TypeArguments="uda:GroupFilter" Capacity="0" />
+                          </uda:GroupFilter.Groups>
+                        </uda:GroupFilter>
+                      </uda:FilterArgument.Filter>
+                    </uda:FilterArgument>
+                  </uda:QueryEntityRecords.FilterArguments>
+                  <uda:QueryEntityRecords.FilterValues>
+                    <scg:List x:TypeArguments="InArgument" Capacity="1">
+                      <InArgument x:TypeArguments="x:Boolean">[True]</InArgument>
+                    </scg:List>
+                  </uda:QueryEntityRecords.FilterValues>
+                  <uda:QueryEntityRecords.RequiredForReadFieldNames>
+                    <scg:List x:TypeArguments="x:String" Capacity="0" />
+                  </uda:QueryEntityRecords.RequiredForReadFieldNames>
+                </uda:QueryEntityRecords>
+                <uda:QueryEntityRecords x:TypeArguments="s:DigestUserTopicSelection" RequiredForReadInput="{x:Null}" ScopeValue="{x:Null}" SolutionEntityKey="{x:Null}" SolutionEntityName="{x:Null}" SortByField="{x:Null}" TotalRecords="{x:Null}" ContinueOnError="False" DisplayName="Find enabled topic selections" EntityId="2c4b145f-8fed-f111-91f2-000d3ab0541e" ExpansionDepth="2" sap:VirtualizedContainerService.HintSize="416,177.33333333333334" sap2010:WorkflowViewState.IdRef="QueryEntityRecords`1_4" OutputRecords="[topicSelections]" QueriedEntityId="2c4b145f-8fed-f111-91f2-000d3ab0541e" Skip="0" SortAscending="True" TimeoutInMs="30000" Top="1000">
+                  <uda:QueryEntityRecords.FilterArguments>
+                    <uda:FilterArgument FilterActivityType="{x:Null}">
+                      <uda:FilterArgument.Filter>
+                        <uda:GroupFilter Index="0" Operator="AND">
+                          <uda:GroupFilter.Filters>
+                            <scg:List x:TypeArguments="uda:SimpleFilter" Capacity="2">
+                              <uda:SimpleFilter ExpressionValue="{x:Null}" FieldName="UserKey" FieldType="UiPath.DataService.Core.Models.EntityField" Operator="=" ValueIndex="0" />
+                              <uda:SimpleFilter ExpressionValue="{x:Null}" FieldName="Enabled" FieldType="UiPath.DataService.Core.Models.EntityField" Operator="Equals true" ValueIndex="1" />
+                            </scg:List>
+                          </uda:GroupFilter.Filters>
+                          <uda:GroupFilter.Groups>
+                            <scg:List x:TypeArguments="uda:GroupFilter" Capacity="0" />
+                          </uda:GroupFilter.Groups>
+                        </uda:GroupFilter>
+                      </uda:FilterArgument.Filter>
+                    </uda:FilterArgument>
+                  </uda:QueryEntityRecords.FilterArguments>
+                  <uda:QueryEntityRecords.FilterValues>
+                    <scg:List x:TypeArguments="InArgument" Capacity="2">
+                      <InArgument x:TypeArguments="x:String">[in_UserKey]</InArgument>
+                      <InArgument x:TypeArguments="x:Boolean">[True]</InArgument>
+                    </scg:List>
+                  </uda:QueryEntityRecords.FilterValues>
+                  <uda:QueryEntityRecords.RequiredForReadFieldNames>
+                    <scg:List x:TypeArguments="x:String" Capacity="0" />
+                  </uda:QueryEntityRecords.RequiredForReadFieldNames>
+                </uda:QueryEntityRecords>
+                <uda:QueryEntityRecords x:TypeArguments="s:DigestTopicCatalog" RequiredForReadInput="{x:Null}" ScopeValue="{x:Null}" SolutionEntityKey="{x:Null}" SolutionEntityName="{x:Null}" SortByField="{x:Null}" TotalRecords="{x:Null}" ContinueOnError="False" DisplayName="Find available topic catalog records" EntityId="13132958-8fed-f111-91f2-000d3ab0541e" ExpansionDepth="2" sap:VirtualizedContainerService.HintSize="416,177.33333333333334" sap2010:WorkflowViewState.IdRef="QueryEntityRecords`1_5" OutputRecords="[topicCatalogRecords]" QueriedEntityId="13132958-8fed-f111-91f2-000d3ab0541e" Skip="0" SortAscending="True" TimeoutInMs="30000" Top="1000">
+                  <uda:QueryEntityRecords.FilterArguments>
+                    <uda:FilterArgument FilterActivityType="{x:Null}">
+                      <uda:FilterArgument.Filter>
+                        <uda:GroupFilter Index="0" Operator="AND">
+                          <uda:GroupFilter.Filters>
+                            <scg:List x:TypeArguments="uda:SimpleFilter" Capacity="1">
+                              <uda:SimpleFilter ExpressionValue="{x:Null}" FieldName="IsAvailable" FieldType="UiPath.DataService.Core.Models.EntityField" Operator="Equals true" ValueIndex="0" />
+                            </scg:List>
+                          </uda:GroupFilter.Filters>
+                          <uda:GroupFilter.Groups>
+                            <scg:List x:TypeArguments="uda:GroupFilter" Capacity="0" />
+                          </uda:GroupFilter.Groups>
+                        </uda:GroupFilter>
+                      </uda:FilterArgument.Filter>
+                    </uda:FilterArgument>
+                  </uda:QueryEntityRecords.FilterArguments>
+                  <uda:QueryEntityRecords.FilterValues>
+                    <scg:List x:TypeArguments="InArgument" Capacity="1">
+                      <InArgument x:TypeArguments="x:Boolean">[True]</InArgument>
+                    </scg:List>
+                  </uda:QueryEntityRecords.FilterValues>
+                  <uda:QueryEntityRecords.RequiredForReadFieldNames>
+                    <scg:List x:TypeArguments="x:String" Capacity="0" />
+                  </uda:QueryEntityRecords.RequiredForReadFieldNames>
+                </uda:QueryEntityRecords>
+                <ui:InvokeCode ContinueOnError="{x:Null}" Code="outSources = New System.Data.DataTable(&quot;SelectedSources&quot;)&#xA;outSources.Columns.Add(&quot;SourceKey&quot;, GetType(String))&#xA;outSources.Columns.Add(&quot;WebsiteName&quot;, GetType(String))&#xA;outSources.Columns.Add(&quot;FeedUrl&quot;, GetType(String))&#xA;outSources.Columns.Add(&quot;Enabled&quot;, GetType(Boolean))&#xA;outSources.Columns.Add(&quot;IsValid&quot;, GetType(Boolean))&#xA;outSources.Columns.Add(&quot;ValidationMessage&quot;, GetType(String))&#xA;For Each selection In sourceSelections&#xA;  Dim catalog = sourceCatalogRecords.FirstOrDefault(Function(item) item.SourceKey = selection.SourceKey)&#xA;  Dim row = outSources.NewRow()&#xA;  row(&quot;SourceKey&quot;) = selection.SourceKey&#xA;  row(&quot;WebsiteName&quot;) = If(catalog Is Nothing OrElse catalog.DisplayName Is Nothing, selection.SourceKey, catalog.DisplayName)&#xA;  row(&quot;FeedUrl&quot;) = If(selection.FeedUrl Is Nothing, &quot;&quot;, selection.FeedUrl)&#xA;  row(&quot;Enabled&quot;) = selection.Enabled&#xA;  row(&quot;IsValid&quot;) = selection.IsValid&#xA;  row(&quot;ValidationMessage&quot;) = If(selection.ValidationMessage Is Nothing, &quot;&quot;, selection.ValidationMessage)&#xA;  outSources.Rows.Add(row)&#xA;Next&#xA;outTopics = New System.Data.DataTable(&quot;SelectedTopics&quot;)&#xA;outTopics.Columns.Add(&quot;TopicKey&quot;, GetType(String))&#xA;outTopics.Columns.Add(&quot;TopicName&quot;, GetType(String))&#xA;outTopics.Columns.Add(&quot;Enabled&quot;, GetType(Boolean))&#xA;For Each selection In topicSelections&#xA;  Dim catalog = topicCatalogRecords.FirstOrDefault(Function(item) item.TopicKey = selection.TopicKey)&#xA;  Dim row = outTopics.NewRow()&#xA;  row(&quot;TopicKey&quot;) = selection.TopicKey&#xA;  row(&quot;TopicName&quot;) = If(catalog Is Nothing OrElse catalog.DisplayName Is Nothing, selection.TopicKey, catalog.DisplayName)&#xA;  row(&quot;Enabled&quot;) = selection.Enabled&#xA;  outTopics.Rows.Add(row)&#xA;Next" DisplayName="Build selected source and topic tables" sap:VirtualizedContainerService.HintSize="416,406.6666666666667" sap2010:WorkflowViewState.IdRef="InvokeCode_2">
+                  <ui:InvokeCode.Arguments>
+                    <InArgument x:TypeArguments="scg:IList(s:DigestUserSourceSelection)" x:Key="sourceSelections">[sourceSelections]</InArgument>
+                    <InArgument x:TypeArguments="scg:IList(s:DigestSourceCatalog)" x:Key="sourceCatalogRecords">[sourceCatalogRecords]</InArgument>
+                    <InArgument x:TypeArguments="scg:IList(s:DigestUserTopicSelection)" x:Key="topicSelections">[topicSelections]</InArgument>
+                    <InArgument x:TypeArguments="scg:IList(s:DigestTopicCatalog)" x:Key="topicCatalogRecords">[topicCatalogRecords]</InArgument>
+                    <OutArgument x:TypeArguments="sd:DataTable" x:Key="outSources">[out_dt_SelectedSources]</OutArgument>
+                    <OutArgument x:TypeArguments="sd:DataTable" x:Key="outTopics">[out_dt_SelectedTopics]</OutArgument>
+                  </ui:InvokeCode.Arguments>
+                </ui:InvokeCode>
+                <Assign DisplayName="Set successful load status" sap:VirtualizedContainerService.HintSize="416,167.33333333333334" sap2010:WorkflowViewState.IdRef="Assign_10">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:String">[out_StatusMessage]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:String">["Preferences loaded successfully."]</InArgument>
+                  </Assign.Value>
+                </Assign>
+              </Sequence>
+            </If.Then>
+            <If.Else>
+              <Sequence DisplayName="Handle missing or inactive profile" sap:VirtualizedContainerService.HintSize="450,227.33333333333334" sap2010:WorkflowViewState.IdRef="Sequence_4">
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+                <Assign DisplayName="Set missing profile status" sap:VirtualizedContainerService.HintSize="416,167.33333333333334" sap2010:WorkflowViewState.IdRef="Assign_11">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:String">[out_StatusMessage]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:String">["No active user profile was found."]</InArgument>
+                  </Assign.Value>
+                </Assign>
+              </Sequence>
+            </If.Else>
+          </If>
+        </Sequence>
+      </TryCatch.Try>
+      <TryCatch.Catches>
+        <Catch x:TypeArguments="s1:Exception" sap2010:WorkflowViewState.IdRef="Catch`1_1">
+          <ActivityAction x:TypeArguments="s1:Exception">
+            <ActivityAction.Argument>
+              <DelegateInArgument x:TypeArguments="s1:Exception" Name="loadException" />
+            </ActivityAction.Argument>
+            <Sequence DisplayName="Handle preference load failure" sap:VirtualizedContainerService.HintSize="486,404" sap2010:WorkflowViewState.IdRef="Sequence_5">
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+              <Assign DisplayName="Set safe load failure status" sap:VirtualizedContainerService.HintSize="452,176.66666666666666" sap2010:WorkflowViewState.IdRef="Assign_12">
+                <Assign.To>
+                  <OutArgument x:TypeArguments="x:String">[out_StatusMessage]</OutArgument>
+                </Assign.To>
+                <Assign.Value>
+                  <InArgument x:TypeArguments="x:String">["Unable to load user preferences from Data Fabric."]</InArgument>
+                </Assign.Value>
+              </Assign>
+              <ui:LogMessage DisplayName="Log preference load failure" sap:VirtualizedContainerService.HintSize="452,167.33333333333334" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Warn" Message="[&quot;User preference load failed; personal and connection details were omitted.&quot;]" />
+            </Sequence>
+          </ActivityAction>
+        </Catch>
+      </TryCatch.Catches>
+    </TryCatch>
+  </Sequence>
+</Activity>

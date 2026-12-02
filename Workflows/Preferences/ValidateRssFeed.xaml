@@ -1,0 +1,565 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="Workflows_Preferences_ValidateRssFeed" sap2010:WorkflowViewState.IdRef="ActivityBuilder_1" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:uri="clr-namespace:System;assembly=System.Private.Uri" xmlns:task="clr-namespace:System.Threading.Tasks;assembly=System.Private.CoreLib" xmlns:xmlx="clr-namespace:System.Xml;assembly=System.Private.Xml" xmlns:lq="clr-namespace:System.Xml.Linq;assembly=System.Xml.XDocument" xmlns:nhr="clr-namespace:UiPath.Web.Activities.Http;assembly=UiPath.Web.Activities" xmlns:nhrm="clr-namespace:UiPath.Web.Activities.Http.Models;assembly=UiPath.Web.Activities" xmlns:web="clr-namespace:UiPath.Web.Activities;assembly=UiPath.Web.Activities" xmlns:ui="http://schemas.uipath.com/workflow/activities">
+  <TextExpression.NamespacesForImplementation>
+    <scg:List x:TypeArguments="x:String" Capacity="26">
+      <x:String>System</x:String>
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net</x:String>
+      <x:String>System.Net.Http</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Threading</x:String>
+      <x:String>System.Threading.Tasks</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>UiPath.Web.Activities</x:String>
+      <x:String>UiPath.Web.Activities.Http</x:String>
+      <x:String>UiPath.Web.Activities.Http.Models</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+    </scg:List>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <scg:List x:TypeArguments="AssemblyReference" Capacity="22">
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.Collections.Immutable</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Net.Http</AssemblyReference>
+      <AssemblyReference>System.Threading.Tasks</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>System.Xml.XDocument</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Web.Activities</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+    </scg:List>
+  </TextExpression.ReferencesForImplementation>
+  <x:Members>
+    <x:Property Name="in_FeedUrl" Type="InArgument(x:String)" />
+    <x:Property Name="out_IsValid" Type="OutArgument(x:Boolean)" />
+    <x:Property Name="out_FeedTitle" Type="OutArgument(x:String)" />
+    <x:Property Name="out_FeedFormat" Type="OutArgument(x:String)" />
+    <x:Property Name="out_ItemCount" Type="OutArgument(x:Int32)" />
+    <x:Property Name="out_HttpStatusCode" Type="OutArgument(x:Int32)" />
+    <x:Property Name="out_ValidationMessage" Type="OutArgument(x:String)" />
+  </x:Members>
+  <Sequence DisplayName="Validate RSS or Atom Feed" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="x:String" Name="feedUrlText" />
+      <Variable x:TypeArguments="uri:Uri" Name="feedUri" />
+      <Variable x:TypeArguments="x:Boolean" Name="isSupportedScheme" Default="False" />
+      <Variable x:TypeArguments="nhrm:HttpResponseSummary" Name="httpResponse" />
+      <Variable x:TypeArguments="x:Int32" Name="httpStatusCode" Default="0" />
+      <Variable x:TypeArguments="x:String" Name="responseContent" />
+      <Variable x:TypeArguments="lq:XDocument" Name="xmlDocument" />
+      <Variable x:TypeArguments="x:Object" Name="rssStructureResult" />
+      <Variable x:TypeArguments="x:Object" Name="atomStructureResult" />
+      <Variable x:TypeArguments="x:Object" Name="rssTitleResult" />
+      <Variable x:TypeArguments="x:Object" Name="atomTitleResult" />
+      <Variable x:TypeArguments="x:Object" Name="rssItemCountResult" />
+      <Variable x:TypeArguments="x:Object" Name="atomEntryCountResult" />
+      <Variable x:TypeArguments="x:Boolean" Name="isRssStructureValid" Default="False" />
+      <Variable x:TypeArguments="x:Boolean" Name="isAtomStructureValid" Default="False" />
+      <Variable x:TypeArguments="x:String" Name="rssTitle" />
+      <Variable x:TypeArguments="x:String" Name="atomTitle" />
+      <Variable x:TypeArguments="x:Int32" Name="rssItemCount" Default="0" />
+      <Variable x:TypeArguments="x:Int32" Name="atomEntryCount" Default="0" />
+    </Sequence.Variables>
+    <Assign DisplayName="Normalize feed URL input" sap2010:WorkflowViewState.IdRef="Assign_1">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">
+          <VisualBasicReference x:TypeArguments="x:String" ExpressionText="feedUrlText" />
+        </OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">
+          <VisualBasicValue x:TypeArguments="x:String" ExpressionText="If(in_FeedUrl Is Nothing, &quot;&quot;, in_FeedUrl.Trim())" />
+        </InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="Initialize validation result" sap2010:WorkflowViewState.IdRef="Assign_2">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:Boolean">
+          <VisualBasicReference x:TypeArguments="x:Boolean" ExpressionText="out_IsValid" />
+        </OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:Boolean">
+          <VisualBasicValue x:TypeArguments="x:Boolean" ExpressionText="False" />
+        </InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="Initialize feed title" sap2010:WorkflowViewState.IdRef="Assign_3">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">
+          <VisualBasicReference x:TypeArguments="x:String" ExpressionText="out_FeedTitle" />
+        </OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">
+          <VisualBasicValue x:TypeArguments="x:String" ExpressionText="&quot;&quot;" />
+        </InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="Initialize feed format" sap2010:WorkflowViewState.IdRef="Assign_4">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">
+          <VisualBasicReference x:TypeArguments="x:String" ExpressionText="out_FeedFormat" />
+        </OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">
+          <VisualBasicValue x:TypeArguments="x:String" ExpressionText="&quot;&quot;" />
+        </InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="Initialize item count" sap2010:WorkflowViewState.IdRef="Assign_5">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:Int32">
+          <VisualBasicReference x:TypeArguments="x:Int32" ExpressionText="out_ItemCount" />
+        </OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:Int32">
+          <VisualBasicValue x:TypeArguments="x:Int32" ExpressionText="0" />
+        </InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="Initialize HTTP status code" sap2010:WorkflowViewState.IdRef="Assign_6">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:Int32">
+          <VisualBasicReference x:TypeArguments="x:Int32" ExpressionText="out_HttpStatusCode" />
+        </OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:Int32">
+          <VisualBasicValue x:TypeArguments="x:Int32" ExpressionText="0" />
+        </InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="Initialize validation message" sap2010:WorkflowViewState.IdRef="Assign_7">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">
+          <VisualBasicReference x:TypeArguments="x:String" ExpressionText="out_ValidationMessage" />
+        </OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">
+          <VisualBasicValue x:TypeArguments="x:String" ExpressionText="&quot;&quot;" />
+        </InArgument>
+      </Assign.Value>
+    </Assign>
+    <If DisplayName="Check for empty feed URL" sap2010:WorkflowViewState.IdRef="If_1">
+      <If.Condition>
+        <InArgument x:TypeArguments="x:Boolean">
+          <VisualBasicValue x:TypeArguments="x:Boolean" ExpressionText="String.IsNullOrWhiteSpace(feedUrlText)" />
+        </InArgument>
+      </If.Condition>
+      <If.Then>
+        <Sequence DisplayName="Handle empty feed URL" sap2010:WorkflowViewState.IdRef="Sequence_2">
+          <Assign DisplayName="Set empty URL diagnostic" sap2010:WorkflowViewState.IdRef="Assign_8">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:String">
+                <VisualBasicReference x:TypeArguments="x:String" ExpressionText="out_ValidationMessage" />
+              </OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:String">
+                <VisualBasicValue x:TypeArguments="x:String" ExpressionText="&quot;Feed URL is empty.&quot;" />
+              </InArgument>
+            </Assign.Value>
+          </Assign>
+        </Sequence>
+      </If.Then>
+      <If.Else>
+        <Sequence DisplayName="Validate non-empty feed URL" sap2010:WorkflowViewState.IdRef="Sequence_3">
+          <TryCatch DisplayName="Validate feed URL syntax" sap2010:WorkflowViewState.IdRef="TryCatch_1">
+            <TryCatch.Try>
+              <Sequence DisplayName="Parse and request feed" sap2010:WorkflowViewState.IdRef="Sequence_4">
+                <Assign DisplayName="Parse feed URL" sap2010:WorkflowViewState.IdRef="Assign_9">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="uri:Uri">
+                      <VisualBasicReference x:TypeArguments="uri:Uri" ExpressionText="feedUri" />
+                    </OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="uri:Uri">
+                      <VisualBasicValue x:TypeArguments="uri:Uri" ExpressionText="New Uri(feedUrlText)" />
+                    </InArgument>
+                  </Assign.Value>
+                </Assign>
+                <Assign DisplayName="Check URL scheme" sap2010:WorkflowViewState.IdRef="Assign_10">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:Boolean">
+                      <VisualBasicReference x:TypeArguments="x:Boolean" ExpressionText="isSupportedScheme" />
+                    </OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:Boolean">
+                      <VisualBasicValue x:TypeArguments="x:Boolean" ExpressionText="feedUri.Scheme.Equals(&quot;http&quot;, StringComparison.OrdinalIgnoreCase) OrElse feedUri.Scheme.Equals(&quot;https&quot;, StringComparison.OrdinalIgnoreCase)" />
+                    </InArgument>
+                  </Assign.Value>
+                </Assign>
+                <If DisplayName="Check HTTP or HTTPS scheme" sap2010:WorkflowViewState.IdRef="If_2">
+                  <If.Condition>
+                    <InArgument x:TypeArguments="x:Boolean">
+                      <VisualBasicValue x:TypeArguments="x:Boolean" ExpressionText="isSupportedScheme" />
+                    </InArgument>
+                  </If.Condition>
+                  <If.Then>
+                    <Sequence DisplayName="Request and parse feed" sap2010:WorkflowViewState.IdRef="Sequence_5">
+                      <TryCatch DisplayName="Request and validate feed response" sap2010:WorkflowViewState.IdRef="TryCatch_2">
+                        <TryCatch.Try>
+                          <Sequence DisplayName="Request feed and inspect response" sap2010:WorkflowViewState.IdRef="Sequence_6">
+                            <nhr:NetHttpRequest DisplayName="GET RSS or Atom feed" RequestUrl="[feedUrlText]" Method="GET" RequestBodyType="None" AuthenticationType="None" RetryPolicyType="Basic" RetryCount="[2]" InitialDelay="[500]" TimeoutInMiliseconds="[15000]" FollowRedirects="True" MaxRedirects="[3]" ContinueOnError="False" SaveResponseAsFile="False" SaveRawRequestResponse="False" Result="[httpResponse]" sap2010:WorkflowViewState.IdRef="NetHttpRequest_1" />
+                            <Assign DisplayName="Capture HTTP status code" sap2010:WorkflowViewState.IdRef="Assign_11">
+                              <Assign.To>
+                                <OutArgument x:TypeArguments="x:Int32">
+                                  <VisualBasicReference x:TypeArguments="x:Int32" ExpressionText="httpStatusCode" />
+                                </OutArgument>
+                              </Assign.To>
+                              <Assign.Value>
+                                <InArgument x:TypeArguments="x:Int32">
+                                  <VisualBasicValue x:TypeArguments="x:Int32" ExpressionText="If(httpResponse Is Nothing, 0, CInt(httpResponse.StatusCode))" />
+                                </InArgument>
+                              </Assign.Value>
+                            </Assign>
+                            <Assign DisplayName="Capture response content" sap2010:WorkflowViewState.IdRef="Assign_12">
+                              <Assign.To>
+                                <OutArgument x:TypeArguments="x:String">
+                                  <VisualBasicReference x:TypeArguments="x:String" ExpressionText="responseContent" />
+                                </OutArgument>
+                              </Assign.To>
+                              <Assign.Value>
+                                <InArgument x:TypeArguments="x:String">
+                                  <VisualBasicValue x:TypeArguments="x:String" ExpressionText="If(httpResponse Is Nothing OrElse httpResponse.TextContent Is Nothing, &quot;&quot;, httpResponse.TextContent)" />
+                                </InArgument>
+                              </Assign.Value>
+                            </Assign>
+                            <Assign DisplayName="Return HTTP status code" sap2010:WorkflowViewState.IdRef="Assign_13">
+                              <Assign.To>
+                                <OutArgument x:TypeArguments="x:Int32">
+                                  <VisualBasicReference x:TypeArguments="x:Int32" ExpressionText="out_HttpStatusCode" />
+                                </OutArgument>
+                              </Assign.To>
+                              <Assign.Value>
+                                <InArgument x:TypeArguments="x:Int32">
+                                  <VisualBasicValue x:TypeArguments="x:Int32" ExpressionText="httpStatusCode" />
+                                </InArgument>
+                              </Assign.Value>
+                            </Assign>
+                            <If DisplayName="Check successful HTTP response" sap2010:WorkflowViewState.IdRef="If_3">
+                              <If.Condition>
+                                <InArgument x:TypeArguments="x:Boolean">
+                                  <VisualBasicValue x:TypeArguments="x:Boolean" ExpressionText="httpStatusCode &gt;= 200 AndAlso httpStatusCode &lt; 300" />
+                                </InArgument>
+                              </If.Condition>
+                              <If.Then>
+                                <Sequence DisplayName="Parse successful XML response" sap2010:WorkflowViewState.IdRef="Sequence_7">
+                                  <TryCatch DisplayName="Handle XML parsing" sap2010:WorkflowViewState.IdRef="TryCatch_3">
+                                    <TryCatch.Try>
+                                      <Sequence DisplayName="Parse RSS or Atom XML" sap2010:WorkflowViewState.IdRef="Sequence_8">
+                                        <web:DeserializeXml DisplayName="Deserialize feed XML" XMLString="[responseContent]" XMLDocument="[xmlDocument]" sap2010:WorkflowViewState.IdRef="DeserializeXml_1" />
+                                        <web:ExecuteXPath DisplayName="Check RSS channel and item structure" ExistingXML="[xmlDocument]" XPathExpression="[&quot;boolean(/*[local-name()='rss']/*[local-name()='channel']/*[local-name()='item'])&quot;]" Result="[rssStructureResult]" sap2010:WorkflowViewState.IdRef="ExecuteXPath_1" />
+                                        <web:ExecuteXPath DisplayName="Check Atom feed and entry structure" ExistingXML="[xmlDocument]" XPathExpression="[&quot;boolean(/*[local-name()='feed']/*[local-name()='entry'])&quot;]" Result="[atomStructureResult]" sap2010:WorkflowViewState.IdRef="ExecuteXPath_2" />
+                                        <web:ExecuteXPath DisplayName="Extract RSS feed title" ExistingXML="[xmlDocument]" XPathExpression="[&quot;string(/*[local-name()='rss']/*[local-name()='channel']/*[local-name()='title'][1])&quot;]" Result="[rssTitleResult]" sap2010:WorkflowViewState.IdRef="ExecuteXPath_3" />
+                                        <web:ExecuteXPath DisplayName="Extract Atom feed title" ExistingXML="[xmlDocument]" XPathExpression="[&quot;string(/*[local-name()='feed']/*[local-name()='title'][1])&quot;]" Result="[atomTitleResult]" sap2010:WorkflowViewState.IdRef="ExecuteXPath_4" />
+                                        <web:ExecuteXPath DisplayName="Count RSS items" ExistingXML="[xmlDocument]" XPathExpression="[&quot;count(/*[local-name()='rss']/*[local-name()='channel']/*[local-name()='item'])&quot;]" Result="[rssItemCountResult]" sap2010:WorkflowViewState.IdRef="ExecuteXPath_5" />
+                                        <web:ExecuteXPath DisplayName="Count Atom entries" ExistingXML="[xmlDocument]" XPathExpression="[&quot;count(/*[local-name()='feed']/*[local-name()='entry'])&quot;]" Result="[atomEntryCountResult]" sap2010:WorkflowViewState.IdRef="ExecuteXPath_6" />
+                                        <Assign DisplayName="Evaluate RSS structure" sap2010:WorkflowViewState.IdRef="Assign_14">
+                                          <Assign.To>
+                                            <OutArgument x:TypeArguments="x:Boolean">
+                                              <VisualBasicReference x:TypeArguments="x:Boolean" ExpressionText="isRssStructureValid" />
+                                            </OutArgument>
+                                          </Assign.To>
+                                          <Assign.Value>
+                                            <InArgument x:TypeArguments="x:Boolean">
+                                              <VisualBasicValue x:TypeArguments="x:Boolean" ExpressionText="If(rssStructureResult Is Nothing, False, CBool(rssStructureResult))" />
+                                            </InArgument>
+                                          </Assign.Value>
+                                        </Assign>
+                                        <Assign DisplayName="Evaluate Atom structure" sap2010:WorkflowViewState.IdRef="Assign_15">
+                                          <Assign.To>
+                                            <OutArgument x:TypeArguments="x:Boolean">
+                                              <VisualBasicReference x:TypeArguments="x:Boolean" ExpressionText="isAtomStructureValid" />
+                                            </OutArgument>
+                                          </Assign.To>
+                                          <Assign.Value>
+                                            <InArgument x:TypeArguments="x:Boolean">
+                                              <VisualBasicValue x:TypeArguments="x:Boolean" ExpressionText="If(atomStructureResult Is Nothing, False, CBool(atomStructureResult))" />
+                                            </InArgument>
+                                          </Assign.Value>
+                                        </Assign>
+                                        <Assign DisplayName="Convert RSS item count" sap2010:WorkflowViewState.IdRef="Assign_16">
+                                          <Assign.To>
+                                            <OutArgument x:TypeArguments="x:Int32">
+                                              <VisualBasicReference x:TypeArguments="x:Int32" ExpressionText="rssItemCount" />
+                                            </OutArgument>
+                                          </Assign.To>
+                                          <Assign.Value>
+                                            <InArgument x:TypeArguments="x:Int32">
+                                              <VisualBasicValue x:TypeArguments="x:Int32" ExpressionText="If(rssItemCountResult Is Nothing, 0, CInt(rssItemCountResult))" />
+                                            </InArgument>
+                                          </Assign.Value>
+                                        </Assign>
+                                        <Assign DisplayName="Convert Atom entry count" sap2010:WorkflowViewState.IdRef="Assign_17">
+                                          <Assign.To>
+                                            <OutArgument x:TypeArguments="x:Int32">
+                                              <VisualBasicReference x:TypeArguments="x:Int32" ExpressionText="atomEntryCount" />
+                                            </OutArgument>
+                                          </Assign.To>
+                                          <Assign.Value>
+                                            <InArgument x:TypeArguments="x:Int32">
+                                              <VisualBasicValue x:TypeArguments="x:Int32" ExpressionText="If(atomEntryCountResult Is Nothing, 0, CInt(atomEntryCountResult))" />
+                                            </InArgument>
+                                          </Assign.Value>
+                                        </Assign>
+                                        <Assign DisplayName="Convert RSS title" sap2010:WorkflowViewState.IdRef="Assign_18">
+                                          <Assign.To>
+                                            <OutArgument x:TypeArguments="x:String">
+                                              <VisualBasicReference x:TypeArguments="x:String" ExpressionText="rssTitle" />
+                                            </OutArgument>
+                                          </Assign.To>
+                                          <Assign.Value>
+                                            <InArgument x:TypeArguments="x:String">
+                                              <VisualBasicValue x:TypeArguments="x:String" ExpressionText="If(rssTitleResult Is Nothing, &quot;&quot;, rssTitleResult.ToString().Trim())" />
+                                            </InArgument>
+                                          </Assign.Value>
+                                        </Assign>
+                                        <Assign DisplayName="Convert Atom title" sap2010:WorkflowViewState.IdRef="Assign_19">
+                                          <Assign.To>
+                                            <OutArgument x:TypeArguments="x:String">
+                                              <VisualBasicReference x:TypeArguments="x:String" ExpressionText="atomTitle" />
+                                            </OutArgument>
+                                          </Assign.To>
+                                          <Assign.Value>
+                                            <InArgument x:TypeArguments="x:String">
+                                              <VisualBasicValue x:TypeArguments="x:String" ExpressionText="If(atomTitleResult Is Nothing, &quot;&quot;, atomTitleResult.ToString().Trim())" />
+                                            </InArgument>
+                                          </Assign.Value>
+                                        </Assign>
+                                        <If DisplayName="Check RSS format" sap2010:WorkflowViewState.IdRef="If_4">
+                                          <If.Condition>
+                                            <InArgument x:TypeArguments="x:Boolean">
+                                              <VisualBasicValue x:TypeArguments="x:Boolean" ExpressionText="isRssStructureValid" />
+                                            </InArgument>
+                                          </If.Condition>
+                                          <If.Then>
+                                            <Sequence DisplayName="Return valid RSS result" sap2010:WorkflowViewState.IdRef="Sequence_9">
+                                              <Assign DisplayName="Set RSS valid flag" sap2010:WorkflowViewState.IdRef="Assign_20">
+                                                <Assign.To><OutArgument x:TypeArguments="x:Boolean"><VisualBasicReference x:TypeArguments="x:Boolean" ExpressionText="out_IsValid" /></OutArgument></Assign.To>
+                                                <Assign.Value><InArgument x:TypeArguments="x:Boolean"><VisualBasicValue x:TypeArguments="x:Boolean" ExpressionText="True" /></InArgument></Assign.Value>
+                                              </Assign>
+                                              <Assign DisplayName="Set RSS feed title" sap2010:WorkflowViewState.IdRef="Assign_21">
+                                                <Assign.To><OutArgument x:TypeArguments="x:String"><VisualBasicReference x:TypeArguments="x:String" ExpressionText="out_FeedTitle" /></OutArgument></Assign.To>
+                                                <Assign.Value><InArgument x:TypeArguments="x:String"><VisualBasicValue x:TypeArguments="x:String" ExpressionText="rssTitle" /></InArgument></Assign.Value>
+                                              </Assign>
+                                              <Assign DisplayName="Set RSS feed format" sap2010:WorkflowViewState.IdRef="Assign_22">
+                                                <Assign.To><OutArgument x:TypeArguments="x:String"><VisualBasicReference x:TypeArguments="x:String" ExpressionText="out_FeedFormat" /></OutArgument></Assign.To>
+                                                <Assign.Value><InArgument x:TypeArguments="x:String"><VisualBasicValue x:TypeArguments="x:String" ExpressionText="&quot;RSS 2.0&quot;" /></InArgument></Assign.Value>
+                                              </Assign>
+                                              <Assign DisplayName="Set RSS item count" sap2010:WorkflowViewState.IdRef="Assign_23">
+                                                <Assign.To><OutArgument x:TypeArguments="x:Int32"><VisualBasicReference x:TypeArguments="x:Int32" ExpressionText="out_ItemCount" /></OutArgument></Assign.To>
+                                                <Assign.Value><InArgument x:TypeArguments="x:Int32"><VisualBasicValue x:TypeArguments="x:Int32" ExpressionText="rssItemCount" /></InArgument></Assign.Value>
+                                              </Assign>
+                                              <Assign DisplayName="Set RSS success message" sap2010:WorkflowViewState.IdRef="Assign_24">
+                                                <Assign.To><OutArgument x:TypeArguments="x:String"><VisualBasicReference x:TypeArguments="x:String" ExpressionText="out_ValidationMessage" /></OutArgument></Assign.To>
+                                                <Assign.Value><InArgument x:TypeArguments="x:String"><VisualBasicValue x:TypeArguments="x:String" ExpressionText="&quot;RSS feed validated successfully.&quot;" /></InArgument></Assign.Value>
+                                              </Assign>
+                                            </Sequence>
+                                          </If.Then>
+                                          <If.Else>
+                                            <Sequence DisplayName="Check Atom format" sap2010:WorkflowViewState.IdRef="Sequence_10">
+                                              <If DisplayName="Check Atom structure" sap2010:WorkflowViewState.IdRef="If_5">
+                                                <If.Condition>
+                                                  <InArgument x:TypeArguments="x:Boolean"><VisualBasicValue x:TypeArguments="x:Boolean" ExpressionText="isAtomStructureValid" /></InArgument>
+                                                </If.Condition>
+                                                <If.Then>
+                                                  <Sequence DisplayName="Return valid Atom result" sap2010:WorkflowViewState.IdRef="Sequence_11">
+                                                    <Assign DisplayName="Set Atom valid flag" sap2010:WorkflowViewState.IdRef="Assign_25">
+                                                      <Assign.To><OutArgument x:TypeArguments="x:Boolean"><VisualBasicReference x:TypeArguments="x:Boolean" ExpressionText="out_IsValid" /></OutArgument></Assign.To>
+                                                      <Assign.Value><InArgument x:TypeArguments="x:Boolean"><VisualBasicValue x:TypeArguments="x:Boolean" ExpressionText="True" /></InArgument></Assign.Value>
+                                                    </Assign>
+                                                    <Assign DisplayName="Set Atom feed title" sap2010:WorkflowViewState.IdRef="Assign_26">
+                                                      <Assign.To><OutArgument x:TypeArguments="x:String"><VisualBasicReference x:TypeArguments="x:String" ExpressionText="out_FeedTitle" /></OutArgument></Assign.To>
+                                                      <Assign.Value><InArgument x:TypeArguments="x:String"><VisualBasicValue x:TypeArguments="x:String" ExpressionText="atomTitle" /></InArgument></Assign.Value>
+                                                    </Assign>
+                                                    <Assign DisplayName="Set Atom feed format" sap2010:WorkflowViewState.IdRef="Assign_27">
+                                                      <Assign.To><OutArgument x:TypeArguments="x:String"><VisualBasicReference x:TypeArguments="x:String" ExpressionText="out_FeedFormat" /></OutArgument></Assign.To>
+                                                      <Assign.Value><InArgument x:TypeArguments="x:String"><VisualBasicValue x:TypeArguments="x:String" ExpressionText="&quot;Atom&quot;" /></InArgument></Assign.Value>
+                                                    </Assign>
+                                                    <Assign DisplayName="Set Atom entry count" sap2010:WorkflowViewState.IdRef="Assign_28">
+                                                      <Assign.To><OutArgument x:TypeArguments="x:Int32"><VisualBasicReference x:TypeArguments="x:Int32" ExpressionText="out_ItemCount" /></OutArgument></Assign.To>
+                                                      <Assign.Value><InArgument x:TypeArguments="x:Int32"><VisualBasicValue x:TypeArguments="x:Int32" ExpressionText="atomEntryCount" /></InArgument></Assign.Value>
+                                                    </Assign>
+                                                    <Assign DisplayName="Set Atom success message" sap2010:WorkflowViewState.IdRef="Assign_29">
+                                                      <Assign.To><OutArgument x:TypeArguments="x:String"><VisualBasicReference x:TypeArguments="x:String" ExpressionText="out_ValidationMessage" /></OutArgument></Assign.To>
+                                                      <Assign.Value><InArgument x:TypeArguments="x:String"><VisualBasicValue x:TypeArguments="x:String" ExpressionText="&quot;Atom feed validated successfully.&quot;" /></InArgument></Assign.Value>
+                                                    </Assign>
+                                                  </Sequence>
+                                                </If.Then>
+                                                <If.Else>
+                                                  <Sequence DisplayName="Handle unsupported XML structure" sap2010:WorkflowViewState.IdRef="Sequence_12">
+                                                    <Assign DisplayName="Set unsupported structure diagnostic" sap2010:WorkflowViewState.IdRef="Assign_30">
+                                                      <Assign.To><OutArgument x:TypeArguments="x:String"><VisualBasicReference x:TypeArguments="x:String" ExpressionText="out_ValidationMessage" /></OutArgument></Assign.To>
+                                                      <Assign.Value><InArgument x:TypeArguments="x:String"><VisualBasicValue x:TypeArguments="x:String" ExpressionText="&quot;XML does not contain a supported RSS channel/item or Atom feed/entry structure.&quot;" /></InArgument></Assign.Value>
+                                                    </Assign>
+                                                  </Sequence>
+                                                </If.Else>
+                                              </If>
+                                            </Sequence>
+                                          </If.Else>
+                                        </If>
+                                      </Sequence>
+                                    </TryCatch.Try>
+                                    <TryCatch.Catches>
+                                      <Catch x:TypeArguments="xmlx:XmlException" sap2010:WorkflowViewState.IdRef="Catch`1_1">
+                                        <ActivityAction x:TypeArguments="xmlx:XmlException">
+                                          <ActivityAction.Argument><DelegateInArgument x:TypeArguments="xmlx:XmlException" Name="xmlException" /></ActivityAction.Argument>
+                                          <Sequence DisplayName="Return malformed XML diagnostic" sap2010:WorkflowViewState.IdRef="Sequence_13">
+                                            <Assign DisplayName="Set malformed XML diagnostic" sap2010:WorkflowViewState.IdRef="Assign_31">
+                                              <Assign.To><OutArgument x:TypeArguments="x:String"><VisualBasicReference x:TypeArguments="x:String" ExpressionText="out_ValidationMessage" /></OutArgument></Assign.To>
+                                              <Assign.Value><InArgument x:TypeArguments="x:String"><VisualBasicValue x:TypeArguments="x:String" ExpressionText="&quot;Feed response is not valid XML.&quot;" /></InArgument></Assign.Value>
+                                            </Assign>
+                                          </Sequence>
+                                        </ActivityAction>
+                                      </Catch>
+                                      <Catch x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="Catch`1_2">
+                                        <ActivityAction x:TypeArguments="s:Exception">
+                                          <ActivityAction.Argument><DelegateInArgument x:TypeArguments="s:Exception" Name="xmlValidationException" /></ActivityAction.Argument>
+                                          <Sequence DisplayName="Return XML validation diagnostic" sap2010:WorkflowViewState.IdRef="Sequence_14">
+                                            <Assign DisplayName="Set XML validation diagnostic" sap2010:WorkflowViewState.IdRef="Assign_32">
+                                              <Assign.To><OutArgument x:TypeArguments="x:String"><VisualBasicReference x:TypeArguments="x:String" ExpressionText="out_ValidationMessage" /></OutArgument></Assign.To>
+                                              <Assign.Value><InArgument x:TypeArguments="x:String"><VisualBasicValue x:TypeArguments="x:String" ExpressionText="&quot;Unable to validate the feed XML response.&quot;" /></InArgument></Assign.Value>
+                                            </Assign>
+                                          </Sequence>
+                                        </ActivityAction>
+                                      </Catch>
+                                    </TryCatch.Catches>
+                                  </TryCatch>
+                                </Sequence>
+                              </If.Then>
+                              <If.Else>
+                                <Sequence DisplayName="Handle HTTP error response" sap2010:WorkflowViewState.IdRef="Sequence_15">
+                                  <Assign DisplayName="Set HTTP error diagnostic" sap2010:WorkflowViewState.IdRef="Assign_33">
+                                    <Assign.To><OutArgument x:TypeArguments="x:String"><VisualBasicReference x:TypeArguments="x:String" ExpressionText="out_ValidationMessage" /></OutArgument></Assign.To>
+                                    <Assign.Value><InArgument x:TypeArguments="x:String"><VisualBasicValue x:TypeArguments="x:String" ExpressionText="&quot;Feed request returned HTTP status &quot; &amp; httpStatusCode.ToString() &amp; &quot;.&quot;" /></InArgument></Assign.Value>
+                                  </Assign>
+                                </Sequence>
+                              </If.Else>
+                            </If>
+                          </Sequence>
+                        </TryCatch.Try>
+                        <TryCatch.Catches>
+                          <Catch x:TypeArguments="task:TaskCanceledException" sap2010:WorkflowViewState.IdRef="Catch`1_3">
+                            <ActivityAction x:TypeArguments="task:TaskCanceledException">
+                              <ActivityAction.Argument><DelegateInArgument x:TypeArguments="task:TaskCanceledException" Name="timeoutException" /></ActivityAction.Argument>
+                              <Sequence DisplayName="Return timeout diagnostic" sap2010:WorkflowViewState.IdRef="Sequence_16">
+                                <Assign DisplayName="Set timeout diagnostic" sap2010:WorkflowViewState.IdRef="Assign_34">
+                                  <Assign.To><OutArgument x:TypeArguments="x:String"><VisualBasicReference x:TypeArguments="x:String" ExpressionText="out_ValidationMessage" /></OutArgument></Assign.To>
+                                  <Assign.Value><InArgument x:TypeArguments="x:String"><VisualBasicValue x:TypeArguments="x:String" ExpressionText="&quot;Feed request timed out.&quot;" /></InArgument></Assign.Value>
+                                </Assign>
+                                <ui:LogMessage DisplayName="Log feed timeout" Level="Warn" sap2010:WorkflowViewState.IdRef="LogMessage_1">
+                                  <ui:LogMessage.Message><InArgument x:TypeArguments="x:Object"><VisualBasicValue x:TypeArguments="x:Object" ExpressionText="&quot;RSS or Atom feed request timed out.&quot;" /></InArgument></ui:LogMessage.Message>
+                                </ui:LogMessage>
+                              </Sequence>
+                            </ActivityAction>
+                          </Catch>
+                          <Catch x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="Catch`1_4">
+                            <ActivityAction x:TypeArguments="s:Exception">
+                              <ActivityAction.Argument><DelegateInArgument x:TypeArguments="s:Exception" Name="requestException" /></ActivityAction.Argument>
+                              <Sequence DisplayName="Return request failure diagnostic" sap2010:WorkflowViewState.IdRef="Sequence_17">
+                                <Assign DisplayName="Set request failure diagnostic" sap2010:WorkflowViewState.IdRef="Assign_35">
+                                  <Assign.To><OutArgument x:TypeArguments="x:String"><VisualBasicReference x:TypeArguments="x:String" ExpressionText="out_ValidationMessage" /></OutArgument></Assign.To>
+                                  <Assign.Value><InArgument x:TypeArguments="x:String"><VisualBasicValue x:TypeArguments="x:String" ExpressionText="&quot;Feed request failed.&quot;" /></InArgument></Assign.Value>
+                                </Assign>
+                                <ui:LogMessage DisplayName="Log feed request failure" Level="Warn" sap2010:WorkflowViewState.IdRef="LogMessage_2">
+                                  <ui:LogMessage.Message><InArgument x:TypeArguments="x:Object"><VisualBasicValue x:TypeArguments="x:Object" ExpressionText="&quot;RSS or Atom feed request failed; sensitive request details were omitted.&quot;" /></InArgument></ui:LogMessage.Message>
+                                </ui:LogMessage>
+                              </Sequence>
+                            </ActivityAction>
+                          </Catch>
+                        </TryCatch.Catches>
+                      </TryCatch>
+                    </Sequence>
+                  </If.Then>
+                  <If.Else>
+                    <Sequence DisplayName="Handle unsupported URL scheme" sap2010:WorkflowViewState.IdRef="Sequence_18">
+                      <Assign DisplayName="Set unsupported scheme diagnostic" sap2010:WorkflowViewState.IdRef="Assign_36">
+                        <Assign.To><OutArgument x:TypeArguments="x:String"><VisualBasicReference x:TypeArguments="x:String" ExpressionText="out_ValidationMessage" /></OutArgument></Assign.To>
+                        <Assign.Value><InArgument x:TypeArguments="x:String"><VisualBasicValue x:TypeArguments="x:String" ExpressionText="&quot;Only HTTP and HTTPS feed URLs are supported.&quot;" /></InArgument></Assign.Value>
+                      </Assign>
+                    </Sequence>
+                  </If.Else>
+                </If>
+              </Sequence>
+            </TryCatch.Try>
+            <TryCatch.Catches>
+              <Catch x:TypeArguments="uri:UriFormatException" sap2010:WorkflowViewState.IdRef="Catch`1_5">
+                <ActivityAction x:TypeArguments="uri:UriFormatException">
+                  <ActivityAction.Argument><DelegateInArgument x:TypeArguments="uri:UriFormatException" Name="uriException" /></ActivityAction.Argument>
+                  <Sequence DisplayName="Return malformed URL diagnostic" sap2010:WorkflowViewState.IdRef="Sequence_19">
+                    <Assign DisplayName="Set malformed URL diagnostic" sap2010:WorkflowViewState.IdRef="Assign_37">
+                      <Assign.To><OutArgument x:TypeArguments="x:String"><VisualBasicReference x:TypeArguments="x:String" ExpressionText="out_ValidationMessage" /></OutArgument></Assign.To>
+                      <Assign.Value><InArgument x:TypeArguments="x:String"><VisualBasicValue x:TypeArguments="x:String" ExpressionText="&quot;Feed URL is not well-formed.&quot;" /></InArgument></Assign.Value>
+                    </Assign>
+                  </Sequence>
+                </ActivityAction>
+              </Catch>
+              <Catch x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="Catch`1_6">
+                <ActivityAction x:TypeArguments="s:Exception">
+                  <ActivityAction.Argument><DelegateInArgument x:TypeArguments="s:Exception" Name="urlValidationException" /></ActivityAction.Argument>
+                  <Sequence DisplayName="Return URL validation diagnostic" sap2010:WorkflowViewState.IdRef="Sequence_20">
+                    <Assign DisplayName="Set URL validation diagnostic" sap2010:WorkflowViewState.IdRef="Assign_38">
+                      <Assign.To><OutArgument x:TypeArguments="x:String"><VisualBasicReference x:TypeArguments="x:String" ExpressionText="out_ValidationMessage" /></OutArgument></Assign.To>
+                      <Assign.Value><InArgument x:TypeArguments="x:String"><VisualBasicValue x:TypeArguments="x:String" ExpressionText="&quot;Unable to validate the feed URL.&quot;" /></InArgument></Assign.Value>
+                    </Assign>
+                  </Sequence>
+                </ActivityAction>
+              </Catch>
+            </TryCatch.Catches>
+          </TryCatch>
+        </Sequence>
+      </If.Else>
+    </If>
+    <If DisplayName="Log validation result" sap2010:WorkflowViewState.IdRef="If_6">
+      <If.Condition>
+        <InArgument x:TypeArguments="x:Boolean"><VisualBasicValue x:TypeArguments="x:Boolean" ExpressionText="out_IsValid" /></InArgument>
+      </If.Condition>
+      <If.Then>
+        <Sequence DisplayName="Log successful validation" sap2010:WorkflowViewState.IdRef="Sequence_21">
+          <ui:LogMessage DisplayName="Log successful feed validation" Level="Info" sap2010:WorkflowViewState.IdRef="LogMessage_3">
+            <ui:LogMessage.Message><InArgument x:TypeArguments="x:Object"><VisualBasicValue x:TypeArguments="x:Object" ExpressionText="&quot;RSS or Atom feed validation succeeded.&quot;" /></InArgument></ui:LogMessage.Message>
+          </ui:LogMessage>
+        </Sequence>
+      </If.Then>
+      <If.Else>
+        <Sequence DisplayName="Log failed validation" sap2010:WorkflowViewState.IdRef="Sequence_22">
+          <ui:LogMessage DisplayName="Log failed feed validation" Level="Warn" sap2010:WorkflowViewState.IdRef="LogMessage_4">
+            <ui:LogMessage.Message><InArgument x:TypeArguments="x:Object"><VisualBasicValue x:TypeArguments="x:Object" ExpressionText="&quot;RSS or Atom feed validation failed: &quot; &amp; out_ValidationMessage" /></InArgument></ui:LogMessage.Message>
+          </ui:LogMessage>
+        </Sequence>
+      </If.Else>
+    </If>
+  </Sequence>
+</Activity>
