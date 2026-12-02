@@ -1,0 +1,275 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="Workflows_AI_SummarizeArticlesWithGemini" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:ss="clr-namespace:System.Security;assembly=System.Private.CoreLib" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uwah="clr-namespace:UiPath.Web.Activities.Http;assembly=UiPath.Web.Activities" xmlns:uwahm="clr-namespace:UiPath.Web.Activities.Http.Models;assembly=UiPath.Web.Activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="in_dt_Articles" Type="InArgument(sd:DataTable)" />
+    <x:Property Name="in_GeminiSecretAssetName" Type="InArgument(x:String)" />
+    <x:Property Name="in_GeminiModel" Type="InArgument(x:String)" />
+    <x:Property Name="out_dt_SummarizedArticles" Type="OutArgument(sd:DataTable)" />
+    <x:Property Name="out_SummarySucceeded" Type="OutArgument(x:Boolean)" />
+    <x:Property Name="out_StatusMessage" Type="OutArgument(x:String)" />
+  </x:Members>
+  <sap2010:WorkflowViewState.IdRef>ActivityBuilder_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <scg:List x:TypeArguments="x:String" Capacity="32">
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Activities</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net</x:String>
+      <x:String>System.Security</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>UiPath.Web.Activities.Http</x:String>
+      <x:String>UiPath.Web.Activities.Http.Models</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>System.Reflection</x:String>
+    </scg:List>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <scg:List x:TypeArguments="AssemblyReference" Capacity="32">
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.Collections.Generic</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Net</AssemblyReference>
+      <AssemblyReference>System.Security</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Web.Activities</AssemblyReference>
+      <AssemblyReference>Newtonsoft.Json</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Reflection.DispatchProxy</AssemblyReference>
+      <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
+      <AssemblyReference>System.Reflection.TypeExtensions</AssemblyReference>
+      <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+    </scg:List>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="Summarize Articles With Gemini" sap:VirtualizedContainerService.HintSize="560,5532.666666666667" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="x:String" Name="apiKey" />
+      <Variable x:TypeArguments="x:String" Name="geminiUrl" />
+      <Variable x:TypeArguments="x:String" Name="geminiPayload" />
+      <Variable x:TypeArguments="x:String" Name="prompt" />
+      <Variable x:TypeArguments="scg:Dictionary(x:String, x:String)" Name="geminiHeaders" />
+      <Variable x:TypeArguments="uwahm:HttpResponseSummary" Name="httpResponse" />
+      <Variable x:TypeArguments="x:Int32" Default="0" Name="summarizedCount" />
+      <Variable x:TypeArguments="x:Int32" Default="0" Name="failedCount" />
+    </Sequence.Variables>
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <ui:InvokeCode ContinueOnError="{x:Null}" Code="Dim result = If(in_dt_Articles Is Nothing, New System.Data.DataTable(&quot;SummarizedArticles&quot;), in_dt_Articles.Clone())&#xA;If Not result.Columns.Contains(&quot;Summary&quot;) Then result.Columns.Add(&quot;Summary&quot;, GetType(String))&#xA;If Not result.Columns.Contains(&quot;Keywords&quot;) Then result.Columns.Add(&quot;Keywords&quot;, GetType(String))&#xA;If Not result.Columns.Contains(&quot;Findings&quot;) Then result.Columns.Add(&quot;Findings&quot;, GetType(String))&#xA;If Not result.Columns.Contains(&quot;AI_Category&quot;) Then result.Columns.Add(&quot;AI_Category&quot;, GetType(String))&#xA;If Not result.Columns.Contains(&quot;AI_Status&quot;) Then result.Columns.Add(&quot;AI_Status&quot;, GetType(String))&#xA;out_dt_SummarizedArticles = result" DisplayName="Initialize summary table" sap:VirtualizedContainerService.HintSize="560,406.6666666666667" sap2010:WorkflowViewState.IdRef="InvokeCode_26">
+      <ui:InvokeCode.Arguments>
+        <InArgument x:TypeArguments="sd:DataTable" x:Key="in_dt_Articles">[in_dt_Articles]</InArgument>
+        <OutArgument x:TypeArguments="sd:DataTable" x:Key="out_dt_SummarizedArticles">[out_dt_SummarizedArticles]</OutArgument>
+      </ui:InvokeCode.Arguments>
+    </ui:InvokeCode>
+    <Assign DisplayName="Initialize summary result" sap:VirtualizedContainerService.HintSize="560,176.66666666666666" sap2010:WorkflowViewState.IdRef="Assign_1">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:Boolean">[out_SummarySucceeded]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:Boolean">[False]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <Assign DisplayName="Initialize summary status" sap:VirtualizedContainerService.HintSize="560,176.66666666666666" sap2010:WorkflowViewState.IdRef="Assign_2">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[out_StatusMessage]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">["Gemini summaries were not generated."]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <If Condition="[in_dt_Articles IsNot Nothing AndAlso in_dt_Articles.Rows.Count &gt; 0]" DisplayName="If articles need summarizing" sap:VirtualizedContainerService.HintSize="560,4190.666666666667" sap2010:WorkflowViewState.IdRef="If_1">
+      <If.Then>
+        <Sequence DisplayName="Generate Gemini summaries" sap:VirtualizedContainerService.HintSize="558,4026" sap2010:WorkflowViewState.IdRef="Sequence_7">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <TryCatch DisplayName="Handle Gemini configuration and request failures" sap:VirtualizedContainerService.HintSize="524,3966" sap2010:WorkflowViewState.IdRef="TryCatch_1">
+            <TryCatch.Try>
+              <Sequence DisplayName="Request Gemini summaries" sap:VirtualizedContainerService.HintSize="522,2932.6666666666665" sap2010:WorkflowViewState.IdRef="Sequence_5">
+                <Sequence.Variables>
+                  <Variable x:TypeArguments="ss:SecureString" Name="apiKeySecure" />
+                </Sequence.Variables>
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+                <ui:GetSecret TimeoutMS="{x:Null}" AssetName="GeminiApiSecret" DisplayName="Get Gemini API secret" sap:VirtualizedContainerService.HintSize="488,176.66666666666666" sap2010:WorkflowViewState.IdRef="GetSecret_1" Secret="[apiKeySecure]" />
+                <ui:InvokeCode ContinueOnError="{x:Null}" Code="apiKey = New System.Net.NetworkCredential(&quot;&quot;, apiKeySecure).Password&#xA;If String.IsNullOrWhiteSpace(apiKey) Then Throw New InvalidOperationException(&quot;Gemini API secret is empty.&quot;)&#xA;geminiHeaders = New Dictionary(Of String, String)()&#xA;geminiHeaders(&quot;x-goog-api-key&quot;) = apiKey&#xA;geminiUrl = &quot;https://generativelanguage.googleapis.com/v1beta/models/&quot; &amp; If(String.IsNullOrWhiteSpace(in_GeminiModel), &quot;gemini-2.0-flash&quot;, in_GeminiModel) &amp; &quot;:generateContent&quot;" DisplayName="Prepare Gemini API request settings" sap:VirtualizedContainerService.HintSize="488,406.6666666666667" sap2010:WorkflowViewState.IdRef="InvokeCode_25">
+                  <ui:InvokeCode.Arguments>
+                    <InArgument x:TypeArguments="ss:SecureString" x:Key="apiKeySecure">[apiKeySecure]</InArgument>
+                    <InArgument x:TypeArguments="x:String" x:Key="in_GeminiModel">[in_GeminiModel]</InArgument>
+                    <OutArgument x:TypeArguments="x:String" x:Key="apiKey">[apiKey]</OutArgument>
+                    <OutArgument x:TypeArguments="scg:Dictionary(x:String, x:String)" x:Key="geminiHeaders">[geminiHeaders]</OutArgument>
+                    <OutArgument x:TypeArguments="x:String" x:Key="geminiUrl">[geminiUrl]</OutArgument>
+                  </ui:InvokeCode.Arguments>
+                </ui:InvokeCode>
+                <ui:ForEach x:TypeArguments="sd:DataRow" CurrentIndex="{x:Null}" DisplayName="Summarize each article" sap:VirtualizedContainerService.HintSize="488,1945.3333333333333" sap2010:WorkflowViewState.IdRef="ForEach`1_1" Values="[in_dt_Articles.Rows]">
+                  <ui:ForEach.Body>
+                    <ActivityAction x:TypeArguments="sd:DataRow">
+                      <ActivityAction.Argument>
+                        <DelegateInArgument x:TypeArguments="sd:DataRow" Name="articleRow" />
+                      </ActivityAction.Argument>
+                      <Sequence DisplayName="Summarize one article" sap:VirtualizedContainerService.HintSize="486,1813.3333333333333" sap2010:WorkflowViewState.IdRef="Sequence_4">
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                        <TryCatch DisplayName="Isolate one Gemini article failure" sap:VirtualizedContainerService.HintSize="452,1753.3333333333333" sap2010:WorkflowViewState.IdRef="TryCatch_2">
+                          <TryCatch.Try>
+                            <Sequence DisplayName="Call Gemini for one article" sap:VirtualizedContainerService.HintSize="450,1303.3333333333333" sap2010:WorkflowViewState.IdRef="Sequence_2">
+                              <sap:WorkflowViewStateService.ViewState>
+                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                </scg:Dictionary>
+                              </sap:WorkflowViewStateService.ViewState>
+                              <ui:InvokeCode ContinueOnError="{x:Null}" Code="Dim title = If(articleRow.Table.Columns.Contains(&quot;Title&quot;) AndAlso Not Convert.IsDBNull(articleRow(&quot;Title&quot;)), articleRow(&quot;Title&quot;).ToString(), &quot;&quot;)&#xA;Dim source = If(articleRow.Table.Columns.Contains(&quot;SourceName&quot;) AndAlso Not Convert.IsDBNull(articleRow(&quot;SourceName&quot;)), articleRow(&quot;SourceName&quot;).ToString(), &quot;&quot;)&#xA;Dim body = If(articleRow.Table.Columns.Contains(&quot;Content&quot;) AndAlso Not Convert.IsDBNull(articleRow(&quot;Content&quot;)), articleRow(&quot;Content&quot;).ToString(), &quot;&quot;)&#xA;If String.IsNullOrWhiteSpace(body) Then body = If(articleRow.Table.Columns.Contains(&quot;Description&quot;) AndAlso Not Convert.IsDBNull(articleRow(&quot;Description&quot;)), articleRow(&quot;Description&quot;).ToString(), &quot;&quot;)&#xA;If body.Length &gt; 8000 Then body = body.Substring(0, 8000)&#xA;prompt = &quot;Summarize this technology or research article. Return exactly four labeled lines: SUMMARY:, KEYWORDS:, FINDINGS:, CATEGORY:. Keep the summary concise and factual. Article title: &quot; &amp; title &amp; &quot;. Source: &quot; &amp; source &amp; &quot;. Content: &quot; &amp; body&#xA;geminiPayload = &quot;{&quot;&quot;contents&quot;&quot;:[{&quot;&quot;parts&quot;&quot;:[{&quot;&quot;text&quot;&quot;:&quot; &amp; Newtonsoft.Json.JsonConvert.ToString(prompt) &amp; &quot;}]}]}&quot;" DisplayName="Build Gemini prompt and payload" sap:VirtualizedContainerService.HintSize="416,406.6666666666667" sap2010:WorkflowViewState.IdRef="InvokeCode_24">
+                                <ui:InvokeCode.Arguments>
+                                  <InArgument x:TypeArguments="sd:DataRow" x:Key="articleRow">[articleRow]</InArgument>
+                                  <OutArgument x:TypeArguments="x:String" x:Key="prompt">[prompt]</OutArgument>
+                                  <OutArgument x:TypeArguments="x:String" x:Key="geminiPayload">[geminiPayload]</OutArgument>
+                                </ui:InvokeCode.Arguments>
+                              </ui:InvokeCode>
+                              <uwah:NetHttpRequest BasicAuthPassword="{x:Null}" BasicAuthSecurePassword="{x:Null}" BasicAuthUsername="{x:Null}" BinaryPayload="{x:Null}" ClientCertPassword="{x:Null}" ClientCertPath="{x:Null}" ClientCertSecurePassword="{x:Null}" Cookies="{x:Null}" CustomNegotiatedAuthCredentials="{x:Null}" FilePath="{x:Null}" FormData="{x:Null}" FormDataParts="{x:Null}" LocalFiles="{x:Null}" OAuthToken="{x:Null}" OutputFileName="{x:Null}" OutputFileTargetFolder="{x:Null}" Parameters="{x:Null}" PathResource="{x:Null}" ProxyConfiguration="{x:Null}" ResourceFiles="{x:Null}" RetryStatusCodes="{x:Null}" AuthenticationType="None" ContinueOnError="False" DisableSslVerification="False" DisplayName="POST article to Gemini" EnableCookies="True" FileOverwrite="AutoRename" FollowRedirects="True" Headers="[geminiHeaders]" sap:VirtualizedContainerService.HintSize="416,439.3333333333333" sap2010:WorkflowViewState.IdRef="NetHttpRequest_1" InitialDelay="[500]" MaxRedirects="3" MaxRetryAfterDelay="30000" Method="POST" Multiplier="2" PreferRetryAfterValue="True" RequestBodyType="Text" RequestUrl="[geminiUrl]" Result="[httpResponse]" RetryCount="[2]" SaveRawRequestResponse="False" SaveResponseAsFile="False" TextPayload="[geminiPayload]" TextPayloadContentType="application/json" TextPayloadEncoding="UTF-8" TimeoutInMiliseconds="[30000]" TlsProtocol="Automatic" UseJitter="True" UseOsNegotiatedAuthCredentials="True" />
+                              <ui:InvokeCode ContinueOnError="{x:Null}" Code="If httpResponse Is Nothing OrElse CInt(httpResponse.StatusCode) &lt; 200 OrElse CInt(httpResponse.StatusCode) &gt;= 300 Then Throw New InvalidOperationException(&quot;Gemini request returned an unsuccessful status.&quot;)&#xA;Dim responseObject = Newtonsoft.Json.Linq.JObject.Parse(If(httpResponse.TextContent, &quot;&quot;))&#xA;Dim token = responseObject.SelectToken(&quot;candidates[0].content.parts[0].text&quot;)&#xA;If token Is Nothing Then Throw New InvalidOperationException(&quot;Gemini response did not contain generated text.&quot;)&#xA;Dim responseText = token.ToString()&#xA;Dim summary = responseText&#xA;Dim keywords = &quot;&quot;&#xA;Dim findings = &quot;&quot;&#xA;Dim category = &quot;Uncategorized&quot;&#xA;For Each line In responseText.Split(New String() {Environment.NewLine, Microsoft.VisualBasic.Constants.vbLf}, StringSplitOptions.RemoveEmptyEntries)&#xA;  Dim trimmed = line.Trim()&#xA;  If trimmed.StartsWith(&quot;SUMMARY:&quot;, StringComparison.OrdinalIgnoreCase) Then summary = trimmed.Substring(8).Trim()&#xA;  If trimmed.StartsWith(&quot;KEYWORDS:&quot;, StringComparison.OrdinalIgnoreCase) Then keywords = trimmed.Substring(9).Trim()&#xA;  If trimmed.StartsWith(&quot;FINDINGS:&quot;, StringComparison.OrdinalIgnoreCase) Then findings = trimmed.Substring(9).Trim()&#xA;  If trimmed.StartsWith(&quot;CATEGORY:&quot;, StringComparison.OrdinalIgnoreCase) Then category = trimmed.Substring(9).Trim()&#xA;Next&#xA;Dim outputRow = out_dt_SummarizedArticles.NewRow()&#xA;For Each column As System.Data.DataColumn In articleRow.Table.Columns&#xA;  outputRow(column.ColumnName) = articleRow(column.ColumnName)&#xA;Next&#xA;outputRow(&quot;Summary&quot;) = summary&#xA;outputRow(&quot;Keywords&quot;) = keywords&#xA;outputRow(&quot;Findings&quot;) = findings&#xA;outputRow(&quot;AI_Category&quot;) = category&#xA;outputRow(&quot;AI_Status&quot;) = &quot;Summarized by Gemini&quot;&#xA;out_dt_SummarizedArticles.Rows.Add(outputRow)&#xA;summarizedCount += 1" DisplayName="Parse Gemini summary response" sap:VirtualizedContainerService.HintSize="416,397.3333333333333" sap2010:WorkflowViewState.IdRef="InvokeCode_23">
+                                <ui:InvokeCode.Arguments>
+                                  <InArgument x:TypeArguments="uwahm:HttpResponseSummary" x:Key="httpResponse">[httpResponse]</InArgument>
+                                  <InArgument x:TypeArguments="sd:DataRow" x:Key="articleRow">[articleRow]</InArgument>
+                                  <InOutArgument x:TypeArguments="sd:DataTable" x:Key="out_dt_SummarizedArticles">[out_dt_SummarizedArticles]</InOutArgument>
+                                  <InOutArgument x:TypeArguments="x:Int32" x:Key="summarizedCount">[summarizedCount]</InOutArgument>
+                                </ui:InvokeCode.Arguments>
+                              </ui:InvokeCode>
+                            </Sequence>
+                          </TryCatch.Try>
+                          <TryCatch.Catches>
+                            <Catch x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="Catch`1_1">
+                              <ActivityAction x:TypeArguments="s:Exception">
+                                <ActivityAction.Argument>
+                                  <DelegateInArgument x:TypeArguments="s:Exception" Name="articleException" />
+                                </ActivityAction.Argument>
+                                <Sequence DisplayName="Record article summary failure" sap:VirtualizedContainerService.HintSize="450,227.33333333333334" sap2010:WorkflowViewState.IdRef="Sequence_3">
+                                  <sap:WorkflowViewStateService.ViewState>
+                                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                    </scg:Dictionary>
+                                  </sap:WorkflowViewStateService.ViewState>
+                                  <Assign DisplayName="Count failed summary" sap:VirtualizedContainerService.HintSize="416,167.33333333333334" sap2010:WorkflowViewState.IdRef="Assign_3">
+                                    <Assign.To>
+                                      <OutArgument x:TypeArguments="x:Int32">[failedCount]</OutArgument>
+                                    </Assign.To>
+                                    <Assign.Value>
+                                      <InArgument x:TypeArguments="x:Int32">[failedCount + 1]</InArgument>
+                                    </Assign.Value>
+                                  </Assign>
+                                </Sequence>
+                              </ActivityAction>
+                            </Catch>
+                          </TryCatch.Catches>
+                        </TryCatch>
+                      </Sequence>
+                    </ActivityAction>
+                  </ui:ForEach.Body>
+                </ui:ForEach>
+                <Assign DisplayName="Set Gemini summary result" sap:VirtualizedContainerService.HintSize="488,176.66666666666666" sap2010:WorkflowViewState.IdRef="Assign_10">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:Boolean">[out_SummarySucceeded]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:Boolean">[summarizedCount &gt; 0 OrElse in_dt_Articles.Rows.Count = 0]</InArgument>
+                  </Assign.Value>
+                </Assign>
+                <Assign DisplayName="Set Gemini summary status" sap:VirtualizedContainerService.HintSize="488,167.33333333333334" sap2010:WorkflowViewState.IdRef="Assign_4">
+                  <Assign.To>
+                    <OutArgument x:TypeArguments="x:String">[out_StatusMessage]</OutArgument>
+                  </Assign.To>
+                  <Assign.Value>
+                    <InArgument x:TypeArguments="x:String">["Gemini summarization completed for " &amp; summarizedCount.ToString() &amp; " article(s); " &amp; failedCount.ToString() &amp; " article(s) failed."]</InArgument>
+                  </Assign.Value>
+                </Assign>
+              </Sequence>
+            </TryCatch.Try>
+            <TryCatch.Catches>
+              <Catch x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="Catch`1_2">
+                <ActivityAction x:TypeArguments="s:Exception">
+                  <ActivityAction.Argument>
+                    <DelegateInArgument x:TypeArguments="s:Exception" Name="geminiException" />
+                  </ActivityAction.Argument>
+                  <Sequence DisplayName="Handle unavailable Gemini configuration" sap:VirtualizedContainerService.HintSize="522,810.6666666666666" sap2010:WorkflowViewState.IdRef="Sequence_6">
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                    <ui:InvokeCode ContinueOnError="{x:Null}" Code="If in_dt_Articles IsNot Nothing Then&#xA;  For Each article As System.Data.DataRow In in_dt_Articles.Rows&#xA;    Dim outputRow = out_dt_SummarizedArticles.NewRow()&#xA;    For Each column As System.Data.DataColumn In article.Table.Columns&#xA;      outputRow(column.ColumnName) = article(column.ColumnName)&#xA;    Next&#xA;    outputRow(&quot;Summary&quot;) = &quot;&quot;&#xA;    outputRow(&quot;Keywords&quot;) = &quot;&quot;&#xA;    outputRow(&quot;Findings&quot;) = &quot;&quot;&#xA;    outputRow(&quot;AI_Category&quot;) = If(article.Table.Columns.Contains(&quot;Category&quot;), article(&quot;Category&quot;).ToString(), &quot;Uncategorized&quot;)&#xA;    outputRow(&quot;AI_Status&quot;) = &quot;Gemini unavailable; configure the secret asset and model.&quot;&#xA;    out_dt_SummarizedArticles.Rows.Add(outputRow)&#xA;  Next&#xA;End If" DisplayName="Preserve articles without Gemini result" sap:VirtualizedContainerService.HintSize="488,406.6666666666667" sap2010:WorkflowViewState.IdRef="InvokeCode_22">
+                      <ui:InvokeCode.Arguments>
+                        <InArgument x:TypeArguments="sd:DataTable" x:Key="in_dt_Articles">[in_dt_Articles]</InArgument>
+                        <InOutArgument x:TypeArguments="sd:DataTable" x:Key="out_dt_SummarizedArticles">[out_dt_SummarizedArticles]</InOutArgument>
+                      </ui:InvokeCode.Arguments>
+                    </ui:InvokeCode>
+                    <Assign DisplayName="Set Gemini unavailable status" sap:VirtualizedContainerService.HintSize="488,176.66666666666666" sap2010:WorkflowViewState.IdRef="Assign_5">
+                      <Assign.To>
+                        <OutArgument x:TypeArguments="x:String">[out_StatusMessage]</OutArgument>
+                      </Assign.To>
+                      <Assign.Value>
+                        <InArgument x:TypeArguments="x:String">["Gemini summarization was unavailable; articles were preserved without AI summaries."]</InArgument>
+                      </Assign.Value>
+                    </Assign>
+                    <ui:LogMessage DisplayName="Log Gemini configuration issue" sap:VirtualizedContainerService.HintSize="488,167.33333333333334" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Warn" Message="[&quot;Gemini summarization was unavailable; credential and response details were omitted.&quot;]" />
+                  </Sequence>
+                </ActivityAction>
+              </Catch>
+            </TryCatch.Catches>
+          </TryCatch>
+        </Sequence>
+      </If.Then>
+    </If>
+    <If Condition="[in_dt_Articles Is Nothing OrElse in_dt_Articles.Rows.Count = 0]" DisplayName="If no articles need summarizing" sap:VirtualizedContainerService.HintSize="560,559.3333333333334" sap2010:WorkflowViewState.IdRef="If_2">
+      <If.Then>
+        <Sequence DisplayName="Handle empty article set" sap:VirtualizedContainerService.HintSize="450,404" sap2010:WorkflowViewState.IdRef="Sequence_8">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <Assign DisplayName="Set empty summary result" sap:VirtualizedContainerService.HintSize="416,176.66666666666666" sap2010:WorkflowViewState.IdRef="Assign_6">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:Boolean">[out_SummarySucceeded]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:Boolean">[True]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <Assign DisplayName="Set empty summary status" sap:VirtualizedContainerService.HintSize="416,167.33333333333334" sap2010:WorkflowViewState.IdRef="Assign_7">
+            <Assign.To>
+              <OutArgument x:TypeArguments="x:String">[out_StatusMessage]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="x:String">["No articles required summarization."]</InArgument>
+            </Assign.Value>
+          </Assign>
+        </Sequence>
+      </If.Then>
+    </If>
+  </Sequence>
+</Activity>

@@ -4,7 +4,70 @@
     {
       "filePath": "Main.xaml",
       "uniqueId": "692f8183-cb7c-4404-b8a1-9b4ee6f7f4da",
-      "type": "process"
+      "type": "process",
+      "input": {
+        "type": "object",
+        "properties": {
+          "in_UserKey": {
+            "type": "string",
+            "x-default-expression": " \"user001\"",
+            "default": "user001"
+          },
+          "in_GeminiSecretAssetName": {
+            "type": "string",
+            "x-default-expression": " \"GeminiApiSecret\"",
+            "default": "GeminiApiSecret"
+          },
+          "in_GeminiModel": {
+            "type": "string",
+            "x-default-expression": "\"gemini-2.0-flash\"",
+            "default": "gemini-2.0-flash"
+          },
+          "in_OutputPdfPath": {
+            "type": "string",
+            "x-default-expression": "\"C:\\Users\\DEEKSHITH3\\OneDrive\\Documents\\UiPath\\SmartResearchDigest\\SmartResearchDigest.pdf\"",
+            "default": "C:\\Users\\DEEKSHITH3\\OneDrive\\Documents\\UiPath\\SmartResearchDigest\\SmartResearchDigest.pdf"
+          },
+          "in_DigestTitle": {
+            "type": "string",
+            "x-default-expression": " \"Smart Research & Technology Digest\"",
+            "default": "Smart Research & Technology Digest"
+          },
+          "in_SmtpCredentialAssetName": {
+            "type": "string",
+            "x-default-expression": "\"SmtpCredential\"",
+            "default": "SmtpCredential"
+          },
+          "in_SmtpHost": {
+            "type": "string",
+            "x-default-expression": "\"smtp.gmail.com\"",
+            "default": "smtp.gmail.com"
+          },
+          "in_SmtpPort": {
+            "type": "integer",
+            "minimum": -2147483648,
+            "maximum": 2147483647,
+            "x-default-expression": "587",
+            "default": 587
+          },
+          "in_SmtpEnableSsl": {
+            "type": "boolean",
+            "x-default-expression": "True",
+            "default": true
+          },
+          "in_SmtpFrom": {
+            "type": "string",
+            "x-default-expression": "\"deekshithshetty5507@gmail.com\"",
+            "default": "deekshithshetty5507@gmail.com"
+          },
+          "in_SmtpTo": {
+            "type": "string",
+            "x-default-expression": "\"24a61.deekshith@sjec.ac.in\"",
+            "default": "24a61.deekshith@sjec.ac.in"
+          }
+        },
+        "required": []
+      }
     }
   ]
 }

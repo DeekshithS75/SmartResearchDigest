@@ -1,0 +1,58 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="Workflows_Output_GenerateDigestPdf" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="in_dt_Articles" Type="InArgument(sd:DataTable)" />
+    <x:Property Name="in_OutputPdfPath" Type="InArgument(x:String)" />
+    <x:Property Name="in_DigestTitle" Type="InArgument(x:String)" />
+    <x:Property Name="out_PdfSucceeded" Type="OutArgument(x:Boolean)" />
+    <x:Property Name="out_StatusMessage" Type="OutArgument(x:String)" />
+  </x:Members>
+  <sap2010:WorkflowViewState.IdRef>ActivityBuilder_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <scg:List x:TypeArguments="x:String" Capacity="16">
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Activities</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Text</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+    </scg:List>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <scg:List x:TypeArguments="AssemblyReference" Capacity="16">
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.Collections.Generic</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.IO</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Text</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+    </scg:List>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="Generate Digest PDF" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <ui:InvokeCode ContinueOnError="{x:Null}" Code="Try&#xA;  out_PdfSucceeded = False&#xA;  out_StatusMessage = &quot;PDF was not generated.&quot;&#xA;  If String.IsNullOrWhiteSpace(in_OutputPdfPath) Then Throw New InvalidOperationException(&quot;Output PDF path is required.&quot;)&#xA;  Dim lines As New List(Of String)()&#xA;  lines.Add(If(String.IsNullOrWhiteSpace(in_DigestTitle), &quot;Smart Research &amp; Technology Digest&quot;, in_DigestTitle))&#xA;  lines.Add(&quot;Generated: &quot; &amp; DateTime.Now.ToString(&quot;yyyy-MM-dd HH:mm&quot;))&#xA;  lines.Add(&quot;&quot;)&#xA;  If in_dt_Articles Is Nothing OrElse in_dt_Articles.Rows.Count = 0 Then&#xA;    lines.Add(&quot;No articles matched the selected sources and topics.&quot;)&#xA;  Else&#xA;    For Each row As System.Data.DataRow In in_dt_Articles.Rows&#xA;      Dim category = If(row.Table.Columns.Contains(&quot;AI_Category&quot;) AndAlso Not Convert.IsDBNull(row(&quot;AI_Category&quot;)), row(&quot;AI_Category&quot;).ToString(), If(row.Table.Columns.Contains(&quot;Category&quot;), row(&quot;Category&quot;).ToString(), &quot;Uncategorized&quot;))&#xA;      Dim title = If(row.Table.Columns.Contains(&quot;Title&quot;) AndAlso Not Convert.IsDBNull(row(&quot;Title&quot;)), row(&quot;Title&quot;).ToString(), &quot;Untitled article&quot;)&#xA;      Dim source = If(row.Table.Columns.Contains(&quot;SourceName&quot;) AndAlso Not Convert.IsDBNull(row(&quot;SourceName&quot;)), row(&quot;SourceName&quot;).ToString(), &quot;&quot;)&#xA;      Dim published = If(row.Table.Columns.Contains(&quot;PublishedDate&quot;) AndAlso Not Convert.IsDBNull(row(&quot;PublishedDate&quot;)), row(&quot;PublishedDate&quot;).ToString(), &quot;&quot;)&#xA;      Dim link = If(row.Table.Columns.Contains(&quot;Link&quot;) AndAlso Not Convert.IsDBNull(row(&quot;Link&quot;)), row(&quot;Link&quot;).ToString(), &quot;&quot;)&#xA;      lines.Add(&quot;CATEGORY: &quot; &amp; category)&#xA;      lines.Add(&quot;TITLE: &quot; &amp; title)&#xA;      lines.Add(&quot;SOURCE: &quot; &amp; source &amp; &quot;  PUBLISHED: &quot; &amp; published)&#xA;      lines.Add(&quot;LINK: &quot; &amp; link)&#xA;      lines.Add(&quot;SUMMARY: &quot; &amp; If(row.Table.Columns.Contains(&quot;Summary&quot;), row(&quot;Summary&quot;).ToString(), &quot;Not available.&quot;))&#xA;      lines.Add(&quot;KEYWORDS: &quot; &amp; If(row.Table.Columns.Contains(&quot;Keywords&quot;), row(&quot;Keywords&quot;).ToString(), &quot;Not available.&quot;))&#xA;      lines.Add(&quot;FINDINGS: &quot; &amp; If(row.Table.Columns.Contains(&quot;Findings&quot;), row(&quot;Findings&quot;).ToString(), &quot;Not available.&quot;))&#xA;      lines.Add(&quot;&quot;)&#xA;    Next&#xA;  End If&#xA;  Dim pageSize = 48&#xA;  Dim pageCount = Math.Max(1, CInt(Math.Ceiling(lines.Count / CDbl(pageSize))))&#xA;  Dim objects As New List(Of String)()&#xA;  objects.Add(&quot;&lt;&lt; /Type /Catalog /Pages 2 0 R &gt;&gt;&quot;)&#xA;  objects.Add(&quot;&quot;)&#xA;  objects.Add(&quot;&lt;&lt; /Type /Font /Subtype /Type1 /BaseFont /Helvetica &gt;&gt;&quot;)&#xA;  Dim kids As New List(Of String)()&#xA;  For pageIndex As Integer = 0 To pageCount - 1&#xA;    Dim pageObjectId = 4 + pageIndex * 2&#xA;    Dim contentObjectId = pageObjectId + 1&#xA;    kids.Add(pageObjectId.ToString() &amp; &quot; 0 R&quot;)&#xA;    Dim content As New StringBuilder()&#xA;    content.Append(&quot;BT&quot;).Append(Convert.ToChar(10))&#xA;    Dim firstLine = pageIndex * pageSize&#xA;    Dim lastLine = Math.Min(lines.Count - 1, firstLine + pageSize - 1)&#xA;    For lineIndex As Integer = firstLine To lastLine&#xA;      Dim safeLine = lines(lineIndex)&#xA;      safeLine = New String(safeLine.Where(Function(ch) Convert.ToInt32(ch) &gt;= 32 AndAlso Convert.ToInt32(ch) &lt;= 126).ToArray())&#xA;      safeLine = safeLine.Replace(&quot;\&quot;, &quot;\&quot; &amp; &quot;\&quot;).Replace(&quot;(&quot;, &quot;[&quot;).Replace(&quot;)&quot;, &quot;]&quot;)&#xA;      If lineIndex = firstLine Then&#xA;        content.Append(&quot;/F1 &quot; &amp; If(pageIndex = 0 AndAlso lineIndex = 0, &quot;16&quot;, &quot;9&quot;) &amp; &quot; Tf 50 760 Td (&quot; &amp; safeLine &amp; &quot;) Tj&quot;).Append(Convert.ToChar(10))&#xA;      Else&#xA;        content.Append(&quot;0 -14 Td (&quot; &amp; safeLine &amp; &quot;) Tj&quot;).Append(Convert.ToChar(10))&#xA;      End If&#xA;    Next&#xA;    content.Append(&quot;ET&quot;).Append(Convert.ToChar(10))&#xA;    Dim contentText = content.ToString()&#xA;    objects.Add(&quot;&lt;&lt; /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources &lt;&lt; /Font &lt;&lt; /F1 3 0 R &gt;&gt; &gt;&gt; /Contents &quot; &amp; contentObjectId.ToString() &amp; &quot; 0 R &gt;&gt;&quot;)&#xA;    objects.Add(&quot;&lt;&lt; /Length &quot; &amp; System.Text.Encoding.ASCII.GetByteCount(contentText).ToString() &amp; &quot; &gt;&gt;&quot; &amp; Convert.ToChar(10) &amp; &quot;stream&quot; &amp; Convert.ToChar(10) &amp; contentText &amp; &quot;endstream&quot;)&#xA;  Next&#xA;  objects(1) = &quot;&lt;&lt; /Type /Pages /Kids [&quot; &amp; String.Join(&quot; &quot;, kids) &amp; &quot;] /Count &quot; &amp; pageCount.ToString() &amp; &quot; &gt;&gt;&quot;&#xA;  Dim pdf As New StringBuilder()&#xA;  pdf.Append(&quot;%PDF-1.4&quot;).Append(Convert.ToChar(10))&#xA;  Dim offsets As New List(Of Integer)()&#xA;  offsets.Add(0)&#xA;  For objectIndex As Integer = 0 To objects.Count - 1&#xA;    offsets.Add(System.Text.Encoding.ASCII.GetByteCount(pdf.ToString()))&#xA;    pdf.Append((objectIndex + 1).ToString() &amp; &quot; 0 obj&quot;).Append(Convert.ToChar(10)).Append(objects(objectIndex)).Append(Convert.ToChar(10)).Append(&quot;endobj&quot;).Append(Convert.ToChar(10))&#xA;  Next&#xA;  Dim xrefOffset = System.Text.Encoding.ASCII.GetByteCount(pdf.ToString())&#xA;  pdf.Append(&quot;xref&quot;).Append(Convert.ToChar(10)).Append(&quot;0 &quot; &amp; (objects.Count + 1).ToString()).Append(Convert.ToChar(10)).Append(&quot;0000000000 65535 f &quot;).Append(Convert.ToChar(10))&#xA;  For objectIndex As Integer = 1 To objects.Count&#xA;    pdf.Append(offsets(objectIndex).ToString(&quot;0000000000&quot;) &amp; &quot; 00000 n &quot;).Append(Convert.ToChar(10))&#xA;  Next&#xA;  pdf.Append(&quot;trailer&quot;).Append(Convert.ToChar(10)).Append(&quot;&lt;&lt; /Size &quot; &amp; (objects.Count + 1).ToString() &amp; &quot; /Root 1 0 R &gt;&gt;&quot;).Append(Convert.ToChar(10)).Append(&quot;startxref&quot;).Append(Convert.ToChar(10)).Append(xrefOffset.ToString()).Append(Convert.ToChar(10)).Append(&quot;%%EOF&quot;).Append(Convert.ToChar(10))&#xA;  Dim fullPath = System.IO.Path.GetFullPath(in_OutputPdfPath)&#xA;  Dim folder = System.IO.Path.GetDirectoryName(fullPath)&#xA;  If Not String.IsNullOrWhiteSpace(folder) Then System.IO.Directory.CreateDirectory(folder)&#xA;  System.IO.File.WriteAllBytes(fullPath, System.Text.Encoding.ASCII.GetBytes(pdf.ToString()))&#xA;  out_PdfSucceeded = True&#xA;  out_StatusMessage = &quot;PDF generated successfully at the configured output path.&quot;&#xA;Catch&#xA;  out_PdfSucceeded = False&#xA;  out_StatusMessage = &quot;PDF generation failed; verify the output path and article data.&quot;&#xA;End Try" DisplayName="Build categorized digest PDF" sap2010:WorkflowViewState.IdRef="InvokeCode_1">
+      <ui:InvokeCode.Arguments>
+        <InArgument x:TypeArguments="sd:DataTable" x:Key="in_dt_Articles">[in_dt_Articles]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_OutputPdfPath">[in_OutputPdfPath]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_DigestTitle">[in_DigestTitle]</InArgument>
+        <OutArgument x:TypeArguments="x:Boolean" x:Key="out_PdfSucceeded">[out_PdfSucceeded]</OutArgument>
+        <OutArgument x:TypeArguments="x:String" x:Key="out_StatusMessage">[out_StatusMessage]</OutArgument>
+      </ui:InvokeCode.Arguments>
+    </ui:InvokeCode>
+  </Sequence>
+</Activity>

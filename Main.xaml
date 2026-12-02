@@ -1,33 +1,40 @@
-<Activity mc:Ignorable="sap sap2010" x:Class="Main" VisualBasic.Settings="{x:Null}" sap2010:WorkflowViewState.IdRef="ActivityBuilder_1" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+<Activity mc:Ignorable="sap sap2010" x:Class="Main" this:Main.in_UserKey="[&#x9;&quot;user001&quot;]" this:Main.in_GeminiSecretAssetName="[&#x9;&quot;GeminiApiSecret&quot;]" this:Main.in_GeminiModel="[&quot;gemini-2.0-flash&quot;]" this:Main.in_OutputPdfPath="[&quot;C:\Users\DEEKSHITH3\OneDrive\Documents\UiPath\SmartResearchDigest\SmartResearchDigest.pdf&quot;]" this:Main.in_DigestTitle="[&#x9;&quot;Smart Research &amp; Technology Digest&quot;]" this:Main.in_SmtpCredentialAssetName="[&quot;SmtpCredential&quot;]" this:Main.in_SmtpHost="[&quot;smtp.gmail.com&quot;]" this:Main.in_SmtpPort="[587]" this:Main.in_SmtpEnableSsl="[True]" this:Main.in_SmtpFrom="[&quot;deekshithshetty5507@gmail.com&quot;]" this:Main.in_SmtpTo="[&quot;24a61.deekshith@sjec.ac.in&quot;]" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:this="clr-namespace:" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="in_UserKey" Type="InArgument(x:String)" />
+    <x:Property Name="in_GeminiSecretAssetName" Type="InArgument(x:String)" />
+    <x:Property Name="in_GeminiModel" Type="InArgument(x:String)" />
+    <x:Property Name="in_OutputPdfPath" Type="InArgument(x:String)" />
+    <x:Property Name="in_DigestTitle" Type="InArgument(x:String)" />
+    <x:Property Name="in_SmtpCredentialAssetName" Type="InArgument(x:String)" />
+    <x:Property Name="in_SmtpHost" Type="InArgument(x:String)" />
+    <x:Property Name="in_SmtpPort" Type="InArgument(x:Int32)" />
+    <x:Property Name="in_SmtpEnableSsl" Type="InArgument(x:Boolean)" />
+    <x:Property Name="in_SmtpFrom" Type="InArgument(x:String)" />
+    <x:Property Name="in_SmtpTo" Type="InArgument(x:String)" />
+  </x:Members>
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <sap2010:WorkflowViewState.IdRef>ActivityBuilder_1</sap2010:WorkflowViewState.IdRef>
   <TextExpression.NamespacesForImplementation>
     <sco:Collection x:TypeArguments="x:String">
       <x:String>System.Activities</x:String>
-      <x:String>System.Activities.Statements</x:String>
-      <x:String>System.Activities.Expressions</x:String>
-      <x:String>System.Activities.Validation</x:String>
-      <x:String>System.Activities.XamlIntegration</x:String>
       <x:String>Microsoft.VisualBasic</x:String>
-      <x:String>Microsoft.VisualBasic.Activities</x:String>
       <x:String>System</x:String>
       <x:String>System.Collections</x:String>
       <x:String>System.Collections.Generic</x:String>
       <x:String>System.Collections.ObjectModel</x:String>
       <x:String>System.Data</x:String>
-      <x:String>System.Diagnostics</x:String>
-      <x:String>System.Drawing</x:String>
       <x:String>System.IO</x:String>
       <x:String>System.Linq</x:String>
-      <x:String>System.Net.Mail</x:String>
-      <x:String>System.Xml</x:String>
-      <x:String>System.Xml.Linq</x:String>
       <x:String>UiPath.Core</x:String>
       <x:String>UiPath.Core.Activities</x:String>
-      <x:String>System.Windows.Markup</x:String>
       <x:String>GlobalVariablesNamespace</x:String>
       <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>System.ComponentModel</x:String>
+      <x:String>System.Xml.Serialization</x:String>
       <x:String>System.Runtime.Serialization</x:String>
-      <x:String>UiPath.Activities.System.Jobs</x:String>
-      <x:String>UiPath.Activities.System.Orchestrator.Bindings.Contracts</x:String>
     </sco:Collection>
   </TextExpression.NamespacesForImplementation>
   <TextExpression.ReferencesForImplementation>
@@ -61,13 +68,120 @@
       <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
       <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
       <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>System.Reflection.DispatchProxy</AssemblyReference>
+      <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
+      <AssemblyReference>System.Reflection.TypeExtensions</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.EventBasedAsync</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Primitives</AssemblyReference>
+      <AssemblyReference>System.Private.Xml</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="Main Sequence" sap:VirtualizedContainerService.HintSize="474,378.99" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence DisplayName="Run Smart Research Digest" sap:VirtualizedContainerService.HintSize="450,2314" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="x:Boolean" Name="userFound" />
+      <Variable x:TypeArguments="x:String" Name="userEmail" />
+      <Variable x:TypeArguments="x:String" Name="timeZone" />
+      <Variable x:TypeArguments="x:String" Name="deliveryTime" />
+      <Variable x:TypeArguments="sd:DataTable" Name="dt_SelectedSources" />
+      <Variable x:TypeArguments="sd:DataTable" Name="dt_SelectedTopics" />
+      <Variable x:TypeArguments="x:String" Name="statusPreferences" />
+      <Variable x:TypeArguments="sd:DataTable" Name="dt_Articles" />
+      <Variable x:TypeArguments="x:Boolean" Name="collectionSucceeded" />
+      <Variable x:TypeArguments="x:String" Name="statusCollection" />
+      <Variable x:TypeArguments="sd:DataTable" Name="dt_FilteredArticles" />
+      <Variable x:TypeArguments="x:Boolean" Name="filterSucceeded" />
+      <Variable x:TypeArguments="x:String" Name="statusFilter" />
+      <Variable x:TypeArguments="sd:DataTable" Name="dt_SummarizedArticles" />
+      <Variable x:TypeArguments="x:Boolean" Name="summarySucceeded" />
+      <Variable x:TypeArguments="x:String" Name="statusSummary" />
+      <Variable x:TypeArguments="x:String" Name="pdfPath" />
+      <Variable x:TypeArguments="x:Boolean" Name="pdfSucceeded" />
+      <Variable x:TypeArguments="x:String" Name="statusPdf" />
+      <Variable x:TypeArguments="x:Boolean" Name="emailSucceeded" />
+      <Variable x:TypeArguments="x:String" Name="statusEmail" />
+    </Sequence.Variables>
     <sap:WorkflowViewStateService.ViewState>
       <scg:Dictionary x:TypeArguments="x:String, x:Object">
         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
+    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Load saved user preferences" sap:VirtualizedContainerService.HintSize="450,177.33333333333334" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_1" UnSafe="False" WorkflowFileName="Workflows\Preferences\LoadUserPreferences.xaml">
+      <ui:InvokeWorkflowFile.Arguments>
+        <InArgument x:TypeArguments="x:String" x:Key="in_UserKey">[in_UserKey]</InArgument>
+        <OutArgument x:TypeArguments="x:Boolean" x:Key="out_UserFound">[userFound]</OutArgument>
+        <OutArgument x:TypeArguments="x:String" x:Key="out_UserEmail">[userEmail]</OutArgument>
+        <OutArgument x:TypeArguments="x:String" x:Key="out_TimeZone">[timeZone]</OutArgument>
+        <OutArgument x:TypeArguments="x:String" x:Key="out_DeliveryTime">[deliveryTime]</OutArgument>
+        <OutArgument x:TypeArguments="sd:DataTable" x:Key="out_dt_SelectedSources">[dt_SelectedSources]</OutArgument>
+        <OutArgument x:TypeArguments="sd:DataTable" x:Key="out_dt_SelectedTopics">[dt_SelectedTopics]</OutArgument>
+        <OutArgument x:TypeArguments="x:String" x:Key="out_StatusMessage">[statusPreferences]</OutArgument>
+      </ui:InvokeWorkflowFile.Arguments>
+    </ui:InvokeWorkflowFile>
+    <ui:LogMessage DisplayName="Log preference load status" sap:VirtualizedContainerService.HintSize="450,176.66666666666666" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[statusPreferences]" />
+    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Collect RSS and Atom articles" sap:VirtualizedContainerService.HintSize="450,177.33333333333334" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_2" UnSafe="False" WorkflowFileName="Workflows\Collection\CollectRssArticles.xaml">
+      <ui:InvokeWorkflowFile.Arguments>
+        <InArgument x:TypeArguments="sd:DataTable" x:Key="in_dt_SelectedSources">[dt_SelectedSources]</InArgument>
+        <OutArgument x:TypeArguments="sd:DataTable" x:Key="out_dt_Articles">[dt_Articles]</OutArgument>
+        <OutArgument x:TypeArguments="x:Boolean" x:Key="out_CollectionSucceeded">[collectionSucceeded]</OutArgument>
+        <OutArgument x:TypeArguments="x:String" x:Key="out_StatusMessage">[statusCollection]</OutArgument>
+      </ui:InvokeWorkflowFile.Arguments>
+    </ui:InvokeWorkflowFile>
+    <ui:LogMessage DisplayName="Log collection status" sap:VirtualizedContainerService.HintSize="450,176.66666666666666" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="Info" Message="[statusCollection]" />
+    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Filter and deduplicate articles" sap:VirtualizedContainerService.HintSize="450,177.33333333333334" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_3" UnSafe="False" WorkflowFileName="Workflows\Processing\FilterAndDeduplicateArticles.xaml">
+      <ui:InvokeWorkflowFile.Arguments>
+        <InArgument x:TypeArguments="sd:DataTable" x:Key="in_dt_Articles">[dt_Articles]</InArgument>
+        <InArgument x:TypeArguments="sd:DataTable" x:Key="in_dt_SelectedTopics">[dt_SelectedTopics]</InArgument>
+        <OutArgument x:TypeArguments="sd:DataTable" x:Key="out_dt_FilteredArticles">[dt_FilteredArticles]</OutArgument>
+        <OutArgument x:TypeArguments="x:Boolean" x:Key="out_FilterSucceeded">[filterSucceeded]</OutArgument>
+        <OutArgument x:TypeArguments="x:String" x:Key="out_StatusMessage">[statusFilter]</OutArgument>
+      </ui:InvokeWorkflowFile.Arguments>
+    </ui:InvokeWorkflowFile>
+    <ui:LogMessage DisplayName="Log filtering status" sap:VirtualizedContainerService.HintSize="450,176.66666666666666" sap2010:WorkflowViewState.IdRef="LogMessage_3" Level="Info" Message="[statusFilter]" />
+    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Summarize filtered articles with Gemini" sap:VirtualizedContainerService.HintSize="450,177.33333333333334" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_4" UnSafe="False" WorkflowFileName="Workflows\AI\SummarizeArticlesWithGemini.xaml">
+      <ui:InvokeWorkflowFile.Arguments>
+        <InArgument x:TypeArguments="sd:DataTable" x:Key="in_dt_Articles">[dt_FilteredArticles]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_GeminiSecretAssetName">[in_GeminiSecretAssetName]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_GeminiModel">[If(String.IsNullOrWhiteSpace(in_GeminiModel), "gemini-2.0-flash", in_GeminiModel)]</InArgument>
+        <OutArgument x:TypeArguments="sd:DataTable" x:Key="out_dt_SummarizedArticles">[dt_SummarizedArticles]</OutArgument>
+        <OutArgument x:TypeArguments="x:Boolean" x:Key="out_SummarySucceeded">[summarySucceeded]</OutArgument>
+        <OutArgument x:TypeArguments="x:String" x:Key="out_StatusMessage">[statusSummary]</OutArgument>
+      </ui:InvokeWorkflowFile.Arguments>
+    </ui:InvokeWorkflowFile>
+    <ui:LogMessage DisplayName="Log Gemini status" sap:VirtualizedContainerService.HintSize="450,176.66666666666666" sap2010:WorkflowViewState.IdRef="LogMessage_4" Level="Info" Message="[statusSummary]" />
+    <Assign DisplayName="Resolve digest PDF path" sap:VirtualizedContainerService.HintSize="450,176.66666666666666" sap2010:WorkflowViewState.IdRef="Assign_1">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[pdfPath]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">[If(String.IsNullOrWhiteSpace(in_OutputPdfPath), Path.Combine(Environment.CurrentDirectory, "SmartResearchDigest.pdf"), in_OutputPdfPath)]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Generate categorized digest PDF" sap:VirtualizedContainerService.HintSize="450,177.33333333333334" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_5" UnSafe="False" WorkflowFileName="Workflows\Output\GenerateDigestPdf.xaml">
+      <ui:InvokeWorkflowFile.Arguments>
+        <InArgument x:TypeArguments="sd:DataTable" x:Key="in_dt_Articles">[dt_SummarizedArticles]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_OutputPdfPath">[pdfPath]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_DigestTitle">[If(String.IsNullOrWhiteSpace(in_DigestTitle), "Smart Research &amp; Technology Digest", in_DigestTitle)]</InArgument>
+        <OutArgument x:TypeArguments="x:Boolean" x:Key="out_PdfSucceeded">[pdfSucceeded]</OutArgument>
+        <OutArgument x:TypeArguments="x:String" x:Key="out_StatusMessage">[statusPdf]</OutArgument>
+      </ui:InvokeWorkflowFile.Arguments>
+    </ui:InvokeWorkflowFile>
+    <ui:LogMessage DisplayName="Log PDF status" sap:VirtualizedContainerService.HintSize="450,176.66666666666666" sap2010:WorkflowViewState.IdRef="LogMessage_5" Level="Info" Message="[statusPdf]" />
+    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Send digest email with attachment" sap:VirtualizedContainerService.HintSize="450,177.33333333333334" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_6" UnSafe="False" WorkflowFileName="Workflows\Delivery\SendDigestEmail.xaml">
+      <ui:InvokeWorkflowFile.Arguments>
+        <InArgument x:TypeArguments="x:String" x:Key="in_SmtpCredentialAssetName">[in_SmtpCredentialAssetName]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_SmtpHost">[in_SmtpHost]</InArgument>
+        <InArgument x:TypeArguments="x:Int32" x:Key="in_SmtpPort">[If(in_SmtpPort &lt;= 0, 587, in_SmtpPort)]</InArgument>
+        <InArgument x:TypeArguments="x:Boolean" x:Key="in_SmtpEnableSsl">[in_SmtpEnableSsl]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_SmtpFrom">[in_SmtpFrom]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_SmtpTo">[If(String.IsNullOrWhiteSpace(in_SmtpTo), userEmail, in_SmtpTo)]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_EmailSubject">[If(String.IsNullOrWhiteSpace(in_DigestTitle), "Smart Research &amp; Technology Digest", in_DigestTitle)]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_EmailBody">[String.Join(Environment.NewLine, New String() {"Smart Research &amp; Technology Digest", statusSummary, statusPdf})]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_AttachmentPath">[pdfPath]</InArgument>
+        <OutArgument x:TypeArguments="x:Boolean" x:Key="out_EmailSucceeded">[emailSucceeded]</OutArgument>
+        <OutArgument x:TypeArguments="x:String" x:Key="out_StatusMessage">[statusEmail]</OutArgument>
+      </ui:InvokeWorkflowFile.Arguments>
+    </ui:InvokeWorkflowFile>
+    <ui:LogMessage DisplayName="Log email status" sap:VirtualizedContainerService.HintSize="450,167.33333333333334" sap2010:WorkflowViewState.IdRef="LogMessage_6" Level="Info" Message="[statusEmail]" />
   </Sequence>
 </Activity>
