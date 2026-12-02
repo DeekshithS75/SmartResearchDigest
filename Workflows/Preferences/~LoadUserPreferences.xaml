@@ -46,7 +46,7 @@
       <AssemblyReference>GlobalVariablesT1PNoYwrqg</AssemblyReference>
     </scg:List>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="Load User Preferences" sap:VirtualizedContainerService.HintSize="487.99999999999994,4617.333333333333" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence DisplayName="Load User Preferences" sap:VirtualizedContainerService.HintSize="861.3333333333333,4617.333333333333" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
       <Variable x:TypeArguments="scg:IList(s:DigestUserProfile)" Name="profileRecords" />
       <Variable x:TypeArguments="scg:IList(s:DigestUserSourceSelection)" Name="sourceSelections" />
