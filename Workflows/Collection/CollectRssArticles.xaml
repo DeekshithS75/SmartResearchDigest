@@ -7,7 +7,7 @@
   </x:Members>
   <sap2010:WorkflowViewState.IdRef>ActivityBuilder_1</sap2010:WorkflowViewState.IdRef>
   <TextExpression.NamespacesForImplementation>
-    <scg:List x:TypeArguments="x:String" Capacity="16">
+    <scg:List x:TypeArguments="x:String" Capacity="32">
       <x:String>GlobalConstantsNamespace</x:String>
       <x:String>GlobalVariablesNamespace</x:String>
       <x:String>System</x:String>
@@ -24,10 +24,12 @@
       <x:String>UiPath.Core.Activities</x:String>
       <x:String>UiPath.Web.Activities.Http</x:String>
       <x:String>UiPath.Web.Activities.Http.Models</x:String>
+      <x:String>System.Linq.Expressions</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
     </scg:List>
   </TextExpression.NamespacesForImplementation>
   <TextExpression.ReferencesForImplementation>
-    <scg:List x:TypeArguments="AssemblyReference" Capacity="16">
+    <scg:List x:TypeArguments="AssemblyReference" Capacity="32">
       <AssemblyReference>System</AssemblyReference>
       <AssemblyReference>System.Activities</AssemblyReference>
       <AssemblyReference>System.Collections</AssemblyReference>
@@ -42,9 +44,22 @@
       <AssemblyReference>System.Xaml</AssemblyReference>
       <AssemblyReference>System.ObjectModel</AssemblyReference>
       <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
+      <AssemblyReference>System.Linq.Expressions</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
     </scg:List>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="Collect RSS Articles" sap:VirtualizedContainerService.HintSize="797.3333333333333,3574.6666666666665" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence DisplayName="Collect RSS Articles" sap:VirtualizedContainerService.HintSize="740.6666666666666,3504" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
       <Variable x:TypeArguments="uwahm:HttpResponseSummary" Name="httpResponse" />
       <Variable x:TypeArguments="x:String" Name="feedUrl" />
@@ -79,27 +94,27 @@
         <InArgument x:TypeArguments="x:String">["No sources were processed."]</InArgument>
       </Assign.Value>
     </Assign>
-    <If Condition="[in_dt_SelectedSources IsNot Nothing]" DisplayName="If source selections exist" sap:VirtualizedContainerService.HintSize="560,2792" sap2010:WorkflowViewState.IdRef="If_1">
+    <If Condition="[in_dt_SelectedSources IsNot Nothing]" DisplayName="If source selections exist" sap:VirtualizedContainerService.HintSize="560,2721.3333333333335" sap2010:WorkflowViewState.IdRef="If_1">
       <If.Then>
-        <Sequence DisplayName="Process selected sources" sap:VirtualizedContainerService.HintSize="558,2636.6666666666665" sap2010:WorkflowViewState.IdRef="Sequence_6">
+        <Sequence DisplayName="Process selected sources" sap:VirtualizedContainerService.HintSize="558,2566" sap2010:WorkflowViewState.IdRef="Sequence_6">
           <sap:WorkflowViewStateService.ViewState>
             <scg:Dictionary x:TypeArguments="x:String, x:Object">
               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
             </scg:Dictionary>
           </sap:WorkflowViewStateService.ViewState>
-          <ui:ForEach x:TypeArguments="sd:DataRow" CurrentIndex="{x:Null}" DisplayName="Collect each selected source" sap:VirtualizedContainerService.HintSize="524,2179.3333333333335" sap2010:WorkflowViewState.IdRef="ForEach`1_1" Values="[in_dt_SelectedSources.Rows]">
+          <ui:ForEach x:TypeArguments="sd:DataRow" CurrentIndex="{x:Null}" DisplayName="Collect each selected source" sap:VirtualizedContainerService.HintSize="524,2108.6666666666665" sap2010:WorkflowViewState.IdRef="ForEach`1_1" Values="[in_dt_SelectedSources.Rows]">
             <ui:ForEach.Body>
               <ActivityAction x:TypeArguments="sd:DataRow">
                 <ActivityAction.Argument>
                   <DelegateInArgument x:TypeArguments="sd:DataRow" Name="sourceRow" />
                 </ActivityAction.Argument>
-                <Sequence DisplayName="Process one RSS source" sap:VirtualizedContainerService.HintSize="522,2047.3333333333333" sap2010:WorkflowViewState.IdRef="Sequence_5">
+                <Sequence DisplayName="Process one RSS source" sap:VirtualizedContainerService.HintSize="522,1976.6666666666667" sap2010:WorkflowViewState.IdRef="Sequence_5">
                   <sap:WorkflowViewStateService.ViewState>
                     <scg:Dictionary x:TypeArguments="x:String, x:Object">
                       <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                     </scg:Dictionary>
                   </sap:WorkflowViewStateService.ViewState>
-                  <ui:InvokeCode ContinueOnError="{x:Null}" Code="feedUrl = If(sourceRow.Table.Columns.Contains(&quot;FeedUrl&quot;) AndAlso Not Convert.IsDBNull(sourceRow(&quot;FeedUrl&quot;)), sourceRow(&quot;FeedUrl&quot;).ToString().Trim(), &quot;&quot;)&#xA;feedSourceName = If(sourceRow.Table.Columns.Contains(&quot;WebsiteName&quot;) AndAlso Not Convert.IsDBNull(sourceRow(&quot;WebsiteName&quot;)), sourceRow(&quot;WebsiteName&quot;).ToString().Trim(), &quot;&quot;)&#xA;feedSourceKey = If(sourceRow.Table.Columns.Contains(&quot;SourceKey&quot;) AndAlso Not Convert.IsDBNull(sourceRow(&quot;SourceKey&quot;)), sourceRow(&quot;SourceKey&quot;).ToString().Trim(), &quot;&quot;)" DisplayName="Prepare source request" sap:VirtualizedContainerService.HintSize="488,406.6666666666667" sap2010:WorkflowViewState.IdRef="InvokeCode_2">
+                  <ui:InvokeCode ContinueOnError="{x:Null}" Code="feedUrl = If(sourceRow.Table.Columns.Contains(&quot;FeedUrl&quot;) AndAlso Not Convert.IsDBNull(sourceRow(&quot;FeedUrl&quot;)), sourceRow(&quot;FeedUrl&quot;).ToString().Trim(), &quot;&quot;)&#xA;feedSourceName = If(sourceRow.Table.Columns.Contains(&quot;WebsiteName&quot;) AndAlso Not Convert.IsDBNull(sourceRow(&quot;WebsiteName&quot;)), sourceRow(&quot;WebsiteName&quot;).ToString().Trim(), &quot;&quot;)&#xA;feedSourceKey = If(sourceRow.Table.Columns.Contains(&quot;SourceKey&quot;) AndAlso Not Convert.IsDBNull(sourceRow(&quot;SourceKey&quot;)), sourceRow(&quot;SourceKey&quot;).ToString().Trim(), &quot;&quot;)" DisplayName="Prepare source request" sap:VirtualizedContainerService.HintSize="416,406.6666666666667" sap2010:WorkflowViewState.IdRef="InvokeCode_2">
                     <ui:InvokeCode.Arguments>
                       <InArgument x:TypeArguments="sd:DataRow" x:Key="sourceRow">[sourceRow]</InArgument>
                       <OutArgument x:TypeArguments="x:String" x:Key="feedUrl">[feedUrl]</OutArgument>
@@ -107,15 +122,16 @@
                       <OutArgument x:TypeArguments="x:String" x:Key="feedSourceKey">[feedSourceKey]</OutArgument>
                     </ui:InvokeCode.Arguments>
                   </ui:InvokeCode>
-                  <If Condition="[Not String.IsNullOrWhiteSpace(feedUrl) AndAlso (Not sourceRow.Table.Columns.Contains(&quot;Enabled&quot;) OrElse Convert.ToBoolean(sourceRow(&quot;Enabled&quot;))) AndAlso (Not sourceRow.Table.Columns.Contains(&quot;IsValid&quot;) OrElse Convert.ToBoolean(sourceRow(&quot;IsValid&quot;)))]" DisplayName="If source is enabled and valid" sap:VirtualizedContainerService.HintSize="488,1580.6666666666667" sap2010:WorkflowViewState.IdRef="If_2">
+                  <If Condition="[Not String.IsNullOrWhiteSpace(feedUrl) AndAlso (Not sourceRow.Table.Columns.Contains(&quot;Enabled&quot;) OrElse Convert.ToBoolean(sourceRow(&quot;Enabled&quot;))) AndAlso (Not sourceRow.Table.Columns.Contains(&quot;IsValid&quot;) OrElse Convert.ToBoolean(sourceRow(&quot;IsValid&quot;)))]" DisplayName="If source is enabled and valid" sap:VirtualizedContainerService.HintSize="488,1510" sap2010:WorkflowViewState.IdRef="If_2">
                     <If.Then>
-                      <Sequence DisplayName="Request and parse source feed" sap:VirtualizedContainerService.HintSize="486,1425.3333333333333" sap2010:WorkflowViewState.IdRef="Sequence_4">
+                      <Sequence DisplayName="Request and parse source feed" sap:VirtualizedContainerService.HintSize="486,1354.6666666666667" sap2010:WorkflowViewState.IdRef="Sequence_4">
                         <sap:WorkflowViewStateService.ViewState>
                           <scg:Dictionary x:TypeArguments="x:String, x:Object">
                             <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                            <x:Boolean x:Key="IsPinned">False</x:Boolean>
                           </scg:Dictionary>
                         </sap:WorkflowViewStateService.ViewState>
-                        <TryCatch DisplayName="Isolate source feed failure" sap:VirtualizedContainerService.HintSize="452,1365.3333333333333" sap2010:WorkflowViewState.IdRef="TryCatch_1">
+                        <TryCatch DisplayName="Isolate source feed failure" sap:VirtualizedContainerService.HintSize="452,1294.6666666666667" sap2010:WorkflowViewState.IdRef="TryCatch_1">
                           <TryCatch.Try>
                             <Sequence DisplayName="Request and parse one feed" sap:VirtualizedContainerService.HintSize="450,738.6666666666666" sap2010:WorkflowViewState.IdRef="Sequence_2">
                               <sap:WorkflowViewStateService.ViewState>
@@ -123,8 +139,8 @@
                                   <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                                 </scg:Dictionary>
                               </sap:WorkflowViewStateService.ViewState>
-                              <uwah:NetHttpRequest BasicAuthPassword="{x:Null}" BasicAuthSecurePassword="{x:Null}" BasicAuthUsername="{x:Null}" BinaryPayload="{x:Null}" ClientCertPassword="{x:Null}" ClientCertPath="{x:Null}" ClientCertSecurePassword="{x:Null}" Cookies="{x:Null}" CustomNegotiatedAuthCredentials="{x:Null}" FilePath="{x:Null}" FormData="{x:Null}" Headers="{x:Null}" LocalFiles="{x:Null}" OAuthToken="{x:Null}" OutputFileName="{x:Null}" OutputFileTargetFolder="{x:Null}" Parameters="{x:Null}" PathResource="{x:Null}" ProxyConfiguration="{x:Null}" ResourceFiles="{x:Null}" TextPayload="{x:Null}" AuthenticationType="None" ContinueOnError="True" DisableSslVerification="False" DisplayName="GET selected RSS or Atom feed" EnableCookies="True" FileOverwrite="AutoRename" FollowRedirects="True" FormDataParts="[New List (Of FormDataPart) From _&#xD;&#xA;{&#xD;&#xA;&#x9;New FileFormDataPart(),&#xD;&#xA;&#x9;New BinaryFormDataPart(),&#xD;&#xA;&#x9;New TextFormDataPart()&#xD;&#xA;}]" sap:VirtualizedContainerService.HintSize="416,281.3333333333333" sap2010:WorkflowViewState.IdRef="NetHttpRequest_1" InitialDelay="[500]" MaxRedirects="[3]" MaxRetryAfterDelay="30000" Method="GET" Multiplier="2" PreferRetryAfterValue="True" RequestBodyType="None" RequestUrl="[feedUrl]" Result="[httpResponse]" RetryCount="[2]" RetryStatusCodes="[New List (Of System.Net.HttpStatusCode) From _&#xD;&#xA;{&#xD;&#xA;&#x9;System.Net.HttpStatusCode.RequestTimeout,&#xD;&#xA;&#x9;System.Net.HttpStatusCode.TooManyRequests,&#xD;&#xA;&#x9;System.Net.HttpStatusCode.InternalServerError,&#xD;&#xA;&#x9;System.Net.HttpStatusCode.BadGateway,&#xD;&#xA;&#x9;System.Net.HttpStatusCode.ServiceUnavailable,&#xD;&#xA;&#x9;System.Net.HttpStatusCode.GatewayTimeout&#xD;&#xA;}]" SaveRawRequestResponse="True" SaveResponseAsFile="False" TextPayloadContentType="application/json" TextPayloadEncoding="UTF-8" TimeoutInMiliseconds="[15000]" TlsProtocol="Automatic" UseJitter="True" UseOsNegotiatedAuthCredentials="True" />
-                              <ui:InvokeCode ContinueOnError="{x:Null}" Code="&#xA;If httpResponse Is Nothing OrElse CInt(httpResponse.StatusCode) &lt; 200 OrElse CInt(httpResponse.StatusCode) &gt;= 300 Then&#xA;    Throw New InvalidOperationException(&quot;Feed response was not successful.&quot;)&#xA;End If&#xA;&#xA;Dim xml = System.Xml.Linq.XDocument.Parse(If(httpResponse.TextContent, &quot;&quot;))&#xA;Dim rootName = xml.Root.Name.LocalName.ToLowerInvariant()&#xA;&#xA;If rootName &lt;&gt; &quot;rss&quot; AndAlso rootName &lt;&gt; &quot;feed&quot; AndAlso rootName &lt;&gt; &quot;rdf&quot; Then&#xA;    Throw New InvalidOperationException(&quot;Unsupported feed XML: &quot; &amp; rootName)&#xA;End If&#xA;&#xA;Dim entries = If(rootName = &quot;rss&quot; OrElse rootName = &quot;rdf&quot;,&#xA;    xml.Descendants().Where(Function(e) e.Name.LocalName.ToLowerInvariant() = &quot;item&quot;),&#xA;    xml.Descendants().Where(Function(e) e.Name.LocalName.ToLowerInvariant() = &quot;entry&quot;))&#xA;&#xA;For Each entry In entries&#xA;    Dim titleElement = entry.Elements().FirstOrDefault(Function(e) e.Name.LocalName.ToLowerInvariant() = &quot;title&quot;)&#xA;    Dim title = If(titleElement Is Nothing, &quot;&quot;, titleElement.Value).Trim()&#xA;&#xA;    Dim linkElement = entry.Elements().FirstOrDefault(Function(e) e.Name.LocalName.ToLowerInvariant() = &quot;link&quot;)&#xA;    Dim link = If(linkElement Is Nothing, &quot;&quot;, If(linkElement.Attribute(&quot;href&quot;) Is Nothing, linkElement.Value, linkElement.Attribute(&quot;href&quot;).Value)).Trim()&#xA;&#xA;    Dim description = String.Join(&quot; &quot;, entry.Elements().Where(Function(e) e.Name.LocalName.ToLowerInvariant() = &quot;description&quot; OrElse e.Name.LocalName.ToLowerInvariant() = &quot;summary&quot;).Select(Function(e) e.Value)).Trim()&#xA;&#xA;    Dim content = String.Join(&quot; &quot;, entry.Elements().Where(Function(e) e.Name.LocalName.ToLowerInvariant() = &quot;content&quot; OrElse e.Name.LocalName.ToLowerInvariant() = &quot;encoded&quot;).Select(Function(e) e.Value)).Trim()&#xA;&#xA;    Dim pubText = String.Join(&quot; &quot;, entry.Elements().Where(Function(e) e.Name.LocalName.ToLowerInvariant() = &quot;pubdate&quot; OrElse e.Name.LocalName.ToLowerInvariant() = &quot;published&quot; OrElse e.Name.LocalName.ToLowerInvariant() = &quot;updated&quot; OrElse e.Name.LocalName.ToLowerInvariant() = &quot;date&quot;).Select(Function(e) e.Value)).Trim()&#xA;&#xA;    If String.IsNullOrWhiteSpace(title) AndAlso String.IsNullOrWhiteSpace(description) AndAlso String.IsNullOrWhiteSpace(content) Then&#xA;        Continue For&#xA;    End If&#xA;&#xA;    Dim parsedDate As DateTimeOffset&#xA;    If DateTimeOffset.TryParse(pubText, parsedDate) Then&#xA;        pubText = parsedDate.ToString(&quot;o&quot;)&#xA;    End If&#xA;&#xA;    Dim stableSeed = If(String.IsNullOrWhiteSpace(link), title &amp; &quot;|&quot; &amp; pubText &amp; &quot;|&quot; &amp; feedSourceKey, link.Trim().ToLowerInvariant())&#xA;&#xA;    Dim articleId As String&#xA;    Using sha = System.Security.Cryptography.SHA256.Create()&#xA;        articleId = BitConverter.ToString(sha.ComputeHash(System.Text.Encoding.UTF8.GetBytes(stableSeed))).Replace(&quot;-&quot;, &quot;&quot;).ToLowerInvariant()&#xA;    End Using&#xA;&#xA;    Dim row = outArticles.NewRow()&#xA;    row(&quot;ArticleId&quot;) = articleId&#xA;    row(&quot;Title&quot;) = title&#xA;    row(&quot;Link&quot;) = link&#xA;    row(&quot;Description&quot;) = description&#xA;    row(&quot;Content&quot;) = content&#xA;    row(&quot;PublishedDate&quot;) = pubText&#xA;    row(&quot;SourceName&quot;) = feedSourceName&#xA;    row(&quot;SourceKey&quot;) = feedSourceKey&#xA;&#xA;    outArticles.Rows.Add(row)&#xA;Next&#xA;&#xA;successfulFeedCount += 1&#xA;" DisplayName="Parse RSS or Atom response" sap:VirtualizedContainerService.HintSize="416,397.3333333333333" sap2010:WorkflowViewState.IdRef="InvokeCode_3">
+                              <uwah:NetHttpRequest BasicAuthPassword="{x:Null}" BasicAuthSecurePassword="{x:Null}" BasicAuthUsername="{x:Null}" BinaryPayload="{x:Null}" ClientCertPassword="{x:Null}" ClientCertPath="{x:Null}" ClientCertSecurePassword="{x:Null}" Cookies="{x:Null}" CustomNegotiatedAuthCredentials="{x:Null}" FilePath="{x:Null}" FormData="{x:Null}" Headers="{x:Null}" LocalFiles="{x:Null}" OAuthToken="{x:Null}" OutputFileName="{x:Null}" OutputFileTargetFolder="{x:Null}" Parameters="{x:Null}" PathResource="{x:Null}" ProxyConfiguration="{x:Null}" ResourceFiles="{x:Null}" TextPayload="{x:Null}" AuthenticationType="None" ContinueOnError="True" DisableSslVerification="False" DisplayName="GET selected RSS or Atom feed" EnableCookies="True" FileOverwrite="AutoRename" FollowRedirects="True" FormDataParts="[New List (Of FormDataPart) From _&#xA;{&#xA;&#x9;New FileFormDataPart(),&#xA;&#x9;New BinaryFormDataPart(),&#xA;&#x9;New TextFormDataPart()&#xA;}]" sap:VirtualizedContainerService.HintSize="416,281.3333333333333" sap2010:WorkflowViewState.IdRef="NetHttpRequest_1" InitialDelay="[500]" MaxRedirects="[3]" MaxRetryAfterDelay="30000" Method="GET" Multiplier="2" PreferRetryAfterValue="True" RequestBodyType="None" RequestUrl="[feedUrl]" Result="[httpResponse]" RetryCount="[2]" RetryStatusCodes="[New List (Of System.Net.HttpStatusCode) From _&#xA;{&#xA;&#x9;System.Net.HttpStatusCode.RequestTimeout,&#xA;&#x9;System.Net.HttpStatusCode.TooManyRequests,&#xA;&#x9;System.Net.HttpStatusCode.InternalServerError,&#xA;&#x9;System.Net.HttpStatusCode.BadGateway,&#xA;&#x9;System.Net.HttpStatusCode.ServiceUnavailable,&#xA;&#x9;System.Net.HttpStatusCode.GatewayTimeout&#xA;}]" SaveRawRequestResponse="True" SaveResponseAsFile="False" TextPayloadContentType="application/json" TextPayloadEncoding="UTF-8" TimeoutInMiliseconds="[15000]" TlsProtocol="Automatic" UseJitter="True" UseOsNegotiatedAuthCredentials="True" />
+                              <ui:InvokeCode ContinueOnError="{x:Null}" Code="&#xA;If httpResponse Is Nothing Then&#xA;    Throw New InvalidOperationException(&quot;HTTP response is Nothing.&quot;)&#xA;End If&#xA;&#xA;Dim responseCode = CInt(httpResponse.StatusCode)&#xA;&#xA;If responseCode &lt; 200 OrElse responseCode &gt;= 300 Then&#xA;    Throw New InvalidOperationException(&quot;Feed HTTP status code: &quot; &amp; responseCode.ToString())&#xA;End If&#xA;&#xA;Dim xml = System.Xml.Linq.XDocument.Parse(If(httpResponse.TextContent, &quot;&quot;))&#xA;Dim rootName = xml.Root.Name.LocalName.ToLowerInvariant()&#xA;&#xA;If rootName &lt;&gt; &quot;rss&quot; AndAlso rootName &lt;&gt; &quot;feed&quot; AndAlso rootName &lt;&gt; &quot;rdf&quot; Then&#xA;    Throw New InvalidOperationException(&quot;Unsupported feed XML: &quot; &amp; rootName)&#xA;End If&#xA;&#xA;Dim entries = If(rootName = &quot;rss&quot; OrElse rootName = &quot;rdf&quot;,&#xA;    xml.Descendants().Where(Function(e) e.Name.LocalName.ToLowerInvariant() = &quot;item&quot;),&#xA;    xml.Descendants().Where(Function(e) e.Name.LocalName.ToLowerInvariant() = &quot;entry&quot;))&#xA;&#xA;For Each entry In entries&#xA;    Dim titleElement = entry.Elements().FirstOrDefault(Function(e) e.Name.LocalName.ToLowerInvariant() = &quot;title&quot;)&#xA;    Dim title = If(titleElement Is Nothing, &quot;&quot;, titleElement.Value).Trim()&#xA;&#xA;    Dim linkElement = entry.Elements().FirstOrDefault(Function(e) e.Name.LocalName.ToLowerInvariant() = &quot;link&quot;)&#xA;    Dim link = If(linkElement Is Nothing, &quot;&quot;, If(linkElement.Attribute(&quot;href&quot;) Is Nothing, linkElement.Value, linkElement.Attribute(&quot;href&quot;).Value)).Trim()&#xA;&#xA;    Dim description = String.Join(&quot; &quot;, entry.Elements().Where(Function(e) e.Name.LocalName.ToLowerInvariant() = &quot;description&quot; OrElse e.Name.LocalName.ToLowerInvariant() = &quot;summary&quot;).Select(Function(e) e.Value)).Trim()&#xA;&#xA;    Dim content = String.Join(&quot; &quot;, entry.Elements().Where(Function(e) e.Name.LocalName.ToLowerInvariant() = &quot;content&quot; OrElse e.Name.LocalName.ToLowerInvariant() = &quot;encoded&quot;).Select(Function(e) e.Value)).Trim()&#xA;&#xA;    Dim pubText = String.Join(&quot; &quot;, entry.Elements().Where(Function(e) e.Name.LocalName.ToLowerInvariant() = &quot;pubdate&quot; OrElse e.Name.LocalName.ToLowerInvariant() = &quot;published&quot; OrElse e.Name.LocalName.ToLowerInvariant() = &quot;updated&quot; OrElse e.Name.LocalName.ToLowerInvariant() = &quot;date&quot;).Select(Function(e) e.Value)).Trim()&#xA;&#xA;    If String.IsNullOrWhiteSpace(title) AndAlso String.IsNullOrWhiteSpace(description) AndAlso String.IsNullOrWhiteSpace(content) Then&#xA;        Continue For&#xA;    End If&#xA;&#xA;    Dim parsedDate As DateTimeOffset&#xA;    If DateTimeOffset.TryParse(pubText, parsedDate) Then&#xA;        pubText = parsedDate.ToString(&quot;o&quot;)&#xA;    End If&#xA;&#xA;    Dim stableSeed = If(String.IsNullOrWhiteSpace(link), title &amp; &quot;|&quot; &amp; pubText &amp; &quot;|&quot; &amp; feedSourceKey, link.Trim().ToLowerInvariant())&#xA;&#xA;    Dim articleId As String&#xA;    Using sha = System.Security.Cryptography.SHA256.Create()&#xA;        articleId = BitConverter.ToString(sha.ComputeHash(System.Text.Encoding.UTF8.GetBytes(stableSeed))).Replace(&quot;-&quot;, &quot;&quot;).ToLowerInvariant()&#xA;    End Using&#xA;&#xA;    Dim row = outArticles.NewRow()&#xA;    row(&quot;ArticleId&quot;) = articleId&#xA;    row(&quot;Title&quot;) = title&#xA;    row(&quot;Link&quot;) = link&#xA;    row(&quot;Description&quot;) = description&#xA;    row(&quot;Content&quot;) = content&#xA;    row(&quot;PublishedDate&quot;) = pubText&#xA;    row(&quot;SourceName&quot;) = feedSourceName&#xA;    row(&quot;SourceKey&quot;) = feedSourceKey&#xA;&#xA;    outArticles.Rows.Add(row)&#xA;Next&#xA;&#xA;successfulFeedCount += 1&#xA;" DisplayName="Parse RSS or Atom response" sap:VirtualizedContainerService.HintSize="416,397.3333333333333" sap2010:WorkflowViewState.IdRef="InvokeCode_3">
                                 <ui:InvokeCode.Arguments>
                                   <InArgument x:TypeArguments="uwahm:HttpResponseSummary" x:Key="httpResponse">[httpResponse]</InArgument>
                                   <InArgument x:TypeArguments="x:String" x:Key="feedSourceName">[feedSourceName]</InArgument>
@@ -155,7 +171,7 @@
                                       <InArgument x:TypeArguments="x:Int32">[failedFeedCount + 1]</InArgument>
                                     </Assign.Value>
                                   </Assign>
-                                  <ui:LogMessage DisplayName="Log isolated feed failure" sap:VirtualizedContainerService.HintSize="416,167.33333333333334" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Warn" Message="[&quot;One RSS source could not be processed; the source URL and exception details were omitted.&quot;]" />
+                                  <ui:LogMessage DisplayName="Log isolated feed failure" sap:VirtualizedContainerService.HintSize="416,167.33333333333334" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Warn" Message="[feedException.ToString()]" />
                                 </Sequence>
                               </ActivityAction>
                             </Catch>
@@ -168,7 +184,7 @@
               </ActivityAction>
             </ui:ForEach.Body>
           </ui:ForEach>
-          <ui:InvokeCode ContinueOnError="{x:Null}" Code="out_CollectionSucceeded = successfulFeedCount &gt; 0 OrElse (in_dt_SelectedSources IsNot Nothing AndAlso in_dt_SelectedSources.Rows.Count = 0)&#xA;out_StatusMessage = If(successfulFeedCount = 0 AndAlso failedFeedCount &gt; 0, &quot;No selected feeds could be collected.&quot;, &quot;RSS collection completed with &quot; &amp; outArticles.Rows.Count.ToString() &amp; &quot; article(s).&quot;)" DisplayName="Finalize collection status" sap:VirtualizedContainerService.HintSize="524,397.3333333333333" sap2010:WorkflowViewState.IdRef="InvokeCode_4">
+          <ui:InvokeCode ContinueOnError="{x:Null}" Code="out_CollectionSucceeded = successfulFeedCount &gt; 0 OrElse (in_dt_SelectedSources IsNot Nothing AndAlso in_dt_SelectedSources.Rows.Count = 0)&#xA;out_StatusMessage = If(successfulFeedCount = 0 AndAlso failedFeedCount &gt; 0, &quot;No selected feeds could be collected.&quot;, &quot;RSS collection completed with &quot; &amp; outArticles.Rows.Count.ToString() &amp; &quot; article(s).&quot;)" DisplayName="Finalize collection status" sap:VirtualizedContainerService.HintSize="452,397.3333333333333" sap2010:WorkflowViewState.IdRef="InvokeCode_4">
             <ui:InvokeCode.Arguments>
               <InArgument x:TypeArguments="x:Int32" x:Key="successfulFeedCount">[successfulFeedCount]</InArgument>
               <InArgument x:TypeArguments="x:Int32" x:Key="failedFeedCount">[failedFeedCount]</InArgument>
