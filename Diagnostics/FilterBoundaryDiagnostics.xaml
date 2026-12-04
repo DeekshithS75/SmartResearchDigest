@@ -1,0 +1,123 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="Diagnostics_FilterBoundaryDiagnostics" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="out_StatusMessage" Type="OutArgument(x:String)" />
+  </x:Members>
+  <sap2010:WorkflowViewState.IdRef>ActivityBuilder_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <scg:List x:TypeArguments="x:String" Capacity="16">
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Activities</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Globalization</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+    </scg:List>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <scg:List x:TypeArguments="AssemblyReference" Capacity="16">
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.Collections.Generic</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Globalization</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+    </scg:List>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="Run deterministic filter boundary diagnostics" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="sd:DataTable" Name="dt_Articles" />
+      <Variable x:TypeArguments="sd:DataTable" Name="dt_Topics" />
+      <Variable x:TypeArguments="sd:DataTable" Name="dt_Empty" />
+      <Variable x:TypeArguments="sd:DataTable" Name="dt_EmptyTopics" />
+      <Variable x:TypeArguments="sd:DataTable" Name="dt_Previous" />
+      <Variable x:TypeArguments="sd:DataTable" Name="dt_Current" />
+      <Variable x:TypeArguments="sd:DataTable" Name="dt_EmptyResult" />
+      <Variable x:TypeArguments="x:Boolean" Name="previousSucceeded" />
+      <Variable x:TypeArguments="x:Boolean" Name="currentSucceeded" />
+      <Variable x:TypeArguments="x:Boolean" Name="emptySucceeded" />
+      <Variable x:TypeArguments="x:String" Name="previousStatus" />
+      <Variable x:TypeArguments="x:String" Name="currentStatus" />
+      <Variable x:TypeArguments="x:String" Name="emptyStatus" />
+      <Variable x:TypeArguments="x:String" Name="previousRange" />
+      <Variable x:TypeArguments="x:String" Name="currentRange" />
+      <Variable x:TypeArguments="x:String" Name="emptyRange" />
+    </Sequence.Variables>
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <ui:InvokeCode ContinueOnError="{x:Null}" Code="Dim articleTable As DataTable = New DataTable(&quot;Articles&quot;)&#xA;articleTable.Columns.Add(&quot;ArticleId&quot;, GetType(String))&#xA;articleTable.Columns.Add(&quot;Title&quot;, GetType(String))&#xA;articleTable.Columns.Add(&quot;Link&quot;, GetType(String))&#xA;articleTable.Columns.Add(&quot;Description&quot;, GetType(String))&#xA;articleTable.Columns.Add(&quot;Content&quot;, GetType(String))&#xA;articleTable.Columns.Add(&quot;PublishedDate&quot;, GetType(String))&#xA;articleTable.Columns.Add(&quot;PublishedDateUtc&quot;, GetType(String))&#xA;articleTable.Columns.Add(&quot;SourceName&quot;, GetType(String))&#xA;articleTable.Columns.Add(&quot;SourceKey&quot;, GetType(String))&#xA;Dim addArticle = Sub(articleId As String, title As String, link As String, text As String, published As String)&#xA;  Dim row = articleTable.NewRow()&#xA;  row(&quot;ArticleId&quot;) = articleId&#xA;  row(&quot;Title&quot;) = title&#xA;  row(&quot;Link&quot;) = link&#xA;  row(&quot;Description&quot;) = text&#xA;  row(&quot;Content&quot;) = &quot;&quot;&#xA;  row(&quot;PublishedDate&quot;) = published&#xA;  row(&quot;PublishedDateUtc&quot;) = published&#xA;  row(&quot;SourceName&quot;) = &quot;Test&quot;&#xA;  row(&quot;SourceKey&quot;) = &quot;test&quot;&#xA;  articleTable.Rows.Add(row)&#xA;End Sub&#xA;addArticle(&quot;before&quot;, &quot;Before boundary AI&quot;, &quot;https://test/before&quot;, &quot;AI&quot;, &quot;2026-12-02T18:29:59Z&quot;)&#xA;addArticle(&quot;start&quot;, &quot;Start boundary AI&quot;, &quot;https://test/start&quot;, &quot;AI&quot;, &quot;2026-12-02T18:30:00Z&quot;)&#xA;addArticle(&quot;middle&quot;, &quot;Middle boundary AI&quot;, &quot;https://test/middle&quot;, &quot;AI&quot;, &quot;2026-12-03T00:00:00Z&quot;)&#xA;addArticle(&quot;end&quot;, &quot;End boundary AI&quot;, &quot;https://test/end&quot;, &quot;AI&quot;, &quot;2026-12-03T18:30:00Z&quot;)&#xA;addArticle(&quot;duplicate&quot;, &quot;Duplicate start AI&quot;, &quot;https://test/start&quot;, &quot;AI&quot;, &quot;2026-12-03T00:30:00Z&quot;)&#xA;addArticle(&quot;notopic&quot;, &quot;No topic match&quot;, &quot;https://test/notopic&quot;, &quot;finance&quot;, &quot;2026-12-03T01:00:00Z&quot;)&#xA;addArticle(&quot;current&quot;, &quot;Current day AI&quot;, &quot;https://test/current&quot;, &quot;AI&quot;, &quot;2026-12-04T05:00:00Z&quot;)&#xA;addArticle(&quot;future&quot;, &quot;Future current day AI&quot;, &quot;https://test/future&quot;, &quot;AI&quot;, &quot;2026-12-04T06:00:00Z&quot;)&#xA;Dim missing = articleTable.NewRow()&#xA;missing(&quot;ArticleId&quot;) = &quot;missing&quot;&#xA;missing(&quot;Title&quot;) = &quot;Missing date AI&quot;&#xA;missing(&quot;Link&quot;) = &quot;https://test/missing&quot;&#xA;missing(&quot;Description&quot;) = &quot;AI&quot;&#xA;missing(&quot;PublishedDate&quot;) = &quot;&quot;&#xA;missing(&quot;PublishedDateUtc&quot;) = &quot;&quot;&#xA;missing(&quot;SourceName&quot;) = &quot;Test&quot;&#xA;missing(&quot;SourceKey&quot;) = &quot;test&quot;&#xA;articleTable.Rows.Add(missing)&#xA;addArticle(&quot;invalid&quot;, &quot;Invalid date AI&quot;, &quot;https://test/invalid&quot;, &quot;AI&quot;, &quot;not-a-date&quot;)&#xA;dt_Topics = New DataTable(&quot;Topics&quot;)&#xA;dt_Topics.Columns.Add(&quot;TopicKey&quot;, GetType(String))&#xA;dt_Topics.Columns.Add(&quot;TopicName&quot;, GetType(String))&#xA;dt_Topics.Columns.Add(&quot;MatchTerms&quot;, GetType(String))&#xA;dt_Topics.Columns.Add(&quot;Enabled&quot;, GetType(Boolean))&#xA;Dim topic = dt_Topics.NewRow()&#xA;topic(&quot;TopicKey&quot;) = &quot;ai&quot;&#xA;topic(&quot;TopicName&quot;) = &quot;AI&quot;&#xA;topic(&quot;MatchTerms&quot;) = &quot;AI, machine learning&quot;&#xA;topic(&quot;Enabled&quot;) = True&#xA;dt_Topics.Rows.Add(topic)&#xA;dt_Empty = articleTable.Clone()&#xA;dt_EmptyTopics = dt_Topics.Clone()&#xA;dt_Articles = articleTable" DisplayName="Build deterministic article cases" sap2010:WorkflowViewState.IdRef="InvokeCode_1">
+      <ui:InvokeCode.Arguments>
+        <OutArgument x:TypeArguments="sd:DataTable" x:Key="dt_Articles">[dt_Articles]</OutArgument>
+        <OutArgument x:TypeArguments="sd:DataTable" x:Key="dt_Topics">[dt_Topics]</OutArgument>
+        <OutArgument x:TypeArguments="sd:DataTable" x:Key="dt_Empty">[dt_Empty]</OutArgument>
+        <OutArgument x:TypeArguments="sd:DataTable" x:Key="dt_EmptyTopics">[dt_EmptyTopics]</OutArgument>
+      </ui:InvokeCode.Arguments>
+    </ui:InvokeCode>
+    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Test PreviousDay boundaries" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_1" UnSafe="False" WorkflowFileName="Workflows\Processing\FilterAndDeduplicateArticles.xaml">
+      <ui:InvokeWorkflowFile.Arguments>
+        <InArgument x:TypeArguments="sd:DataTable" x:Key="in_dt_Articles">[dt_Articles]</InArgument>
+        <InArgument x:TypeArguments="sd:DataTable" x:Key="in_dt_SelectedTopics">[dt_Topics]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_TimeZone">["Asia/Kolkata"]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_ArticleDatePreference">["PreviousDay"]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_EvaluationUtc">["2026-12-03T18:30:00Z"]</InArgument>
+        <OutArgument x:TypeArguments="sd:DataTable" x:Key="out_dt_FilteredArticles">[dt_Previous]</OutArgument>
+        <OutArgument x:TypeArguments="x:Boolean" x:Key="out_FilterSucceeded">[previousSucceeded]</OutArgument>
+        <OutArgument x:TypeArguments="x:String" x:Key="out_StatusMessage">[previousStatus]</OutArgument>
+        <OutArgument x:TypeArguments="x:String" x:Key="out_DateRangeLabel">[previousRange]</OutArgument>
+      </ui:InvokeWorkflowFile.Arguments>
+    </ui:InvokeWorkflowFile>
+    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Test CurrentDay boundaries" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_2" UnSafe="False" WorkflowFileName="Workflows\Processing\FilterAndDeduplicateArticles.xaml">
+      <ui:InvokeWorkflowFile.Arguments>
+        <InArgument x:TypeArguments="sd:DataTable" x:Key="in_dt_Articles">[dt_Articles]</InArgument>
+        <InArgument x:TypeArguments="sd:DataTable" x:Key="in_dt_SelectedTopics">[dt_Topics]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_TimeZone">["Asia/Kolkata"]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_ArticleDatePreference">["CurrentDay"]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_EvaluationUtc">["2026-12-04T05:30:00Z"]</InArgument>
+        <OutArgument x:TypeArguments="sd:DataTable" x:Key="out_dt_FilteredArticles">[dt_Current]</OutArgument>
+        <OutArgument x:TypeArguments="x:Boolean" x:Key="out_FilterSucceeded">[currentSucceeded]</OutArgument>
+        <OutArgument x:TypeArguments="x:String" x:Key="out_StatusMessage">[currentStatus]</OutArgument>
+        <OutArgument x:TypeArguments="x:String" x:Key="out_DateRangeLabel">[currentRange]</OutArgument>
+      </ui:InvokeWorkflowFile.Arguments>
+    </ui:InvokeWorkflowFile>
+    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Test empty input" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_3" UnSafe="False" WorkflowFileName="Workflows\Processing\FilterAndDeduplicateArticles.xaml">
+      <ui:InvokeWorkflowFile.Arguments>
+        <InArgument x:TypeArguments="sd:DataTable" x:Key="in_dt_Articles">[dt_Empty]</InArgument>
+        <InArgument x:TypeArguments="sd:DataTable" x:Key="in_dt_SelectedTopics">[dt_EmptyTopics]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_TimeZone">["Asia/Kolkata"]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_ArticleDatePreference">["PreviousDay"]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_EvaluationUtc">["2026-12-03T18:30:00Z"]</InArgument>
+        <OutArgument x:TypeArguments="sd:DataTable" x:Key="out_dt_FilteredArticles">[dt_EmptyResult]</OutArgument>
+        <OutArgument x:TypeArguments="x:Boolean" x:Key="out_FilterSucceeded">[emptySucceeded]</OutArgument>
+        <OutArgument x:TypeArguments="x:String" x:Key="out_StatusMessage">[emptyStatus]</OutArgument>
+        <OutArgument x:TypeArguments="x:String" x:Key="out_DateRangeLabel">[emptyRange]</OutArgument>
+      </ui:InvokeWorkflowFile.Arguments>
+    </ui:InvokeWorkflowFile>
+    <ui:InvokeCode ContinueOnError="{x:Null}" Code="If Not previousSucceeded Then Throw New InvalidOperationException(&quot;PreviousDay filter did not succeed.&quot;)&#xA;If dt_Previous Is Nothing OrElse dt_Previous.Rows.Count &lt;&gt; 2 Then Throw New InvalidOperationException(&quot;PreviousDay expected 2 unique topic-matched articles, got &quot; &amp; If(dt_Previous Is Nothing, &quot;Nothing&quot;, dt_Previous.Rows.Count.ToString()))&#xA;If Not previousStatus.Contains(&quot;Valid publication dates: 8&quot;) Then Throw New InvalidOperationException(&quot;PreviousDay valid-date count failed: &quot; &amp; previousStatus)&#xA;If Not previousStatus.Contains(&quot;Missing publication dates: 1&quot;) Then Throw New InvalidOperationException(&quot;PreviousDay missing-date count failed: &quot; &amp; previousStatus)&#xA;If Not previousStatus.Contains(&quot;Invalid publication dates: 1&quot;) Then Throw New InvalidOperationException(&quot;PreviousDay invalid-date count failed: &quot; &amp; previousStatus)&#xA;If Not previousStatus.Contains(&quot;Date-matched articles: 4&quot;) Then Throw New InvalidOperationException(&quot;PreviousDay boundary count failed: &quot; &amp; previousStatus)&#xA;If Not previousStatus.Contains(&quot;Topic-matched articles: 2&quot;) Then Throw New InvalidOperationException(&quot;PreviousDay topic count failed: &quot; &amp; previousStatus)&#xA;If Not currentSucceeded OrElse dt_Current Is Nothing OrElse dt_Current.Rows.Count &lt;&gt; 2 Then Throw New InvalidOperationException(&quot;CurrentDay expected 2 articles including the lower boundary, got &quot; &amp; If(dt_Current Is Nothing, &quot;Nothing&quot;, dt_Current.Rows.Count.ToString()))&#xA;If Not emptySucceeded OrElse dt_EmptyResult Is Nothing OrElse dt_EmptyResult.Rows.Count &lt;&gt; 0 Then Throw New InvalidOperationException(&quot;Empty-input behavior failed.&quot;)&#xA;outStatus = String.Join(System.Environment.NewLine, New String() {&quot;PASS: PreviousDay UTC boundaries, topic filtering, and stable URL deduplication.&quot;, &quot;PASS: CurrentDay UTC boundaries.&quot;, &quot;PASS: Missing and invalid publication dates are skipped safely.&quot;, &quot;PASS: Empty RSS input succeeds with zero output.&quot;, &quot;PreviousDay range: &quot; &amp; previousRange, &quot;CurrentDay range: &quot; &amp; currentRange})" DisplayName="Assert deterministic filter results" sap2010:WorkflowViewState.IdRef="InvokeCode_2">
+      <ui:InvokeCode.Arguments>
+        <InArgument x:TypeArguments="sd:DataTable" x:Key="dt_Previous">[dt_Previous]</InArgument>
+        <InArgument x:TypeArguments="sd:DataTable" x:Key="dt_Current">[dt_Current]</InArgument>
+        <InArgument x:TypeArguments="sd:DataTable" x:Key="dt_EmptyResult">[dt_EmptyResult]</InArgument>
+        <InArgument x:TypeArguments="x:Boolean" x:Key="previousSucceeded">[previousSucceeded]</InArgument>
+        <InArgument x:TypeArguments="x:Boolean" x:Key="currentSucceeded">[currentSucceeded]</InArgument>
+        <InArgument x:TypeArguments="x:Boolean" x:Key="emptySucceeded">[emptySucceeded]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="previousStatus">[previousStatus]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="currentRange">[currentRange]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="previousRange">[previousRange]</InArgument>
+        <OutArgument x:TypeArguments="x:String" x:Key="outStatus">[out_StatusMessage]</OutArgument>
+      </ui:InvokeCode.Arguments>
+    </ui:InvokeCode>
+    <ui:LogMessage DisplayName="Log deterministic filter results" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[out_StatusMessage]" />
+  </Sequence>
+</Activity>

@@ -1,4 +1,40 @@
 {
   "version": "2.0",
-  "resources": []
+  "resources": [
+    {
+      "activityDisplayName": "Get Gemini API secret",
+      "activityId": "GetSecret_1",
+      "resource": "asset",
+      "key": "Shared.GeminiApiSecret",
+      "id": "assetShared.GeminiApiSecretSharedFalseGeminiApiSecretFalse",
+      "value": {
+        "folderPath": {
+          "defaultValue": "Shared",
+          "isExpression": false
+        },
+        "name": {
+          "defaultValue": "GeminiApiSecret",
+          "isExpression": false
+        }
+      },
+      "metadata": {
+        "BindingsVersion": "2.2"
+      }
+    },
+    {
+      "activityDisplayName": "Get SMTP credential",
+      "activityId": "GetRobotCredential_1",
+      "resource": "asset",
+      "id": "assetSharedFalse",
+      "value": {
+        "folderPath": {
+          "defaultValue": "Shared",
+          "isExpression": false
+        }
+      },
+      "metadata": {
+        "BindingsVersion": "2.2"
+      }
+    }
+  ]
 }

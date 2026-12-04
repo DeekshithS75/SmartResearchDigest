@@ -3,126 +3,41 @@
 << /Type /Catalog /Pages 2 0 R >>
 endobj
 2 0 obj
-<< /Type /Pages /Kids [4 0 R 6 0 R] /Count 2 >>
+<< /Type /Pages /Kids [6 0 R] /Count 1 >>
 endobj
 3 0 obj
 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
 endobj
 4 0 obj
-<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 5 0 R >>
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
 endobj
 5 0 obj
-<< /Length 5915 >>
+<< /Length 529 >>
 stream
-BT
-/F1 16 Tf 50 760 Td (Smart Research & Technology Digest) Tj
-0 -14 Td (Generated: 2026-12-03 14:27) Tj
-0 -14 Td () Tj
-0 -14 Td (CATEGORY: Artificial Intelligence) Tj
-0 -14 Td (TITLE: How would you like intelligence in your robots? Interdisciplinary perspectives on intelligent machines - Proceedings) Tj
-0 -14 Td (SOURCE: arXiv AI Research  PUBLISHED: 2026-12-03T00:00:00.0000000-05:00) Tj
-0 -14 Td (LINK: https://arxiv.org/abs/2612.02469) Tj
-0 -14 Td (SUMMARY: This workshop paper explores the multifaceted nature of robotic intelligence by synthesizing four complementary perspectives: cognitive science, artificial intelligence, control theory, and embodied physical intelligence.) Tj
-0 -14 Td (KEYWORDS: Robotic intelligence, cognitive science, artificial intelligence, control theory, embodied intelligence.) Tj
-0 -14 Td (FINDINGS: The research establishes that robot intelligence is not solely derived from learning-based AI or internal representations, but emerges from the synthesis of cognitive processes, control strategies, morphology, and environmental interactions.) Tj
-0 -14 Td () Tj
-0 -14 Td (CATEGORY: Artificial Intelligence / Blockchain) Tj
-0 -14 Td (TITLE: Onchain Labs: A Smart Account Primitive for Human and AI Agent Research Teams) Tj
-0 -14 Td (SOURCE: arXiv AI Research  PUBLISHED: 2026-12-03T00:00:00.0000000-05:00) Tj
-0 -14 Td (LINK: https://arxiv.org/abs/2612.02549) Tj
-0 -14 Td (SUMMARY: The article introduces Onchain Labs, a smart account primitive designed for decentralized science research teams comprising humans and AI agents, combining an NFT-bound identity with modular security and offchain data attestation.) Tj
-0 -14 Td (KEYWORDS: Decentralized Science, Smart Accounts, AI Agents, Token-Bound Accounts, Blockchain Research) Tj
-0 -14 Td (FINDINGS: Onchain Labs integrates ERC-6551, ERC-4337, and ERC-7579 standards to provide permanent project identities linked to NFTs, enabling secure human-AI collaboration with attributable writes, budgeted agent spending, and persistent offchain data verification.) Tj
-0 -14 Td () Tj
-0 -14 Td (CATEGORY: Artificial Intelligence / Educational Technology) Tj
-0 -14 Td (TITLE: A Multimodal Dataset of Academic Writing Under Generative AI, Human-teacher and Rule-based Analytics Support) Tj
-0 -14 Td (SOURCE: arXiv AI Research  PUBLISHED: 2026-12-03T00:00:00.0000000-05:00) Tj
-0 -14 Td (LINK: https://arxiv.org/abs/2612.02967) Tj
-0 -14 Td (SUMMARY: This article introduces a multimodal dataset of university academic writing to study self-regulated learning [SRL] and support use across different conditions, including generative AI, human teachers, and writing analytics.) Tj
-0 -14 Td (KEYWORDS: Multimodal dataset, Self-regulated learning, Generative AI, Academic writing, Educational technology.) Tj
-0 -14 Td (FINDINGS: The dataset comprises multimodal data from 117 studentsincluding 3.8 million trace events, interaction logs, essays, multi-source rubric scores, interviews, eye-tracking, and audiovisual recordingsenabling comprehensive analysis of student SRL processes during writing and revision.) Tj
-0 -14 Td () Tj
-0 -14 Td (CATEGORY: Artificial Intelligence / Hardware Architectures) Tj
-0 -14 Td (TITLE: Neural Architecture Search for In-memory Computing-based Deep Learning Accelerators) Tj
-0 -14 Td (SOURCE: arXiv AI Research  PUBLISHED: 2026-12-03T00:00:00.0000000-05:00) Tj
-0 -14 Td (LINK: https://arxiv.org/abs/2612.03598) Tj
-0 -14 Td (SUMMARY: This article provides a comprehensive review of Hardware-Aware Neural Architecture Search [HW-NAS] techniques tailored for in-memory computing [IMC] deep learning accelerators, addressing the complexity of hardware-software co-design.) Tj
-0 -14 Td (KEYWORDS: Neural Architecture Search, In-Memory Computing, Hardware-Software Co-Design, Deep Learning Accelerators, Hardware-Aware Optimization) Tj
-0 -14 Td (FINDINGS: The paper demonstrates how HW-NAS automates the design of neural networks for IMC hardware, compares current optimization frameworks, identifies open research challenges, and outlines a future development roadmap.) Tj
-0 -14 Td () Tj
-0 -14 Td (CATEGORY: Artificial Intelligence / Signal Processing) Tj
-0 -14 Td (TITLE: G2AN: Wasserstein generative adversarial networks with multi-conditional classification for gait signals in extreme data scarcity) Tj
-0 -14 Td (SOURCE: arXiv AI Research  PUBLISHED: 2026-12-03T00:00:00.0000000-05:00) Tj
-0 -14 Td (LINK: https://arxiv.org/abs/2612.03846) Tj
-0 -14 Td (SUMMARY: Researchers developed the G2AN framework, a multi-conditional Wasserstein generative adversarial network, to generate synthetic vertical ground reaction force gait signals conditioned on Parkinson's disease severity, thereby overcoming extreme data scarcity.) Tj
-0 -14 Td (KEYWORDS: gait analysis, Parkinson's disease, generative adversarial networks, data augmentation, signal processing, Wasserstein GAN) Tj
-0 -14 Td (FINDINGS: Synthetic-data augmentation using G2AN improved binary Parkinson's disease detection accuracy from 65% to 85% and four-class severity staging accuracy from 32% to 76%, with the greatest performance gains achieved on the most under-represented severity class.) Tj
-0 -14 Td () Tj
-0 -14 Td (CATEGORY: Artificial Intelligence and Human-Computer Interaction) Tj
-0 -14 Td (TITLE: Counterfeit Agency and Counterfeit Assessment of Authorship on Both Sides of the Artifact in Frontline Encounters of the AI Kind) Tj
-0 -14 Td (SOURCE: arXiv AI Research  PUBLISHED: 2026-12-03T00:00:00.0000000-05:00) Tj
-0 -14 Td (LINK: https://arxiv.org/abs/2612.04312) Tj
-0 -14 Td (SUMMARY: The research introduces "Counterfeit Agency" to describe how generative AI subtly guides creative work while creators overestimate the quality of the resulting concepts compared to expert evaluations. Additionally, evaluators exhibit "Counterfeit Assessment," rating concepts significantly higher when incorrectly believing they were human-written.) Tj
-ET
+BT /F2 20 Tf 42 800 Td (Smart Research & Technology Digest) Tj ET
+BT /F1 9 Tf 42 787 Td (Generated: 2026-12-04 13:22:38 +05:30) Tj ET
+BT /F1 9 Tf 42 774 Td (Publication window: PreviousDay | 2026-12-03 00:00 to 2026-12-04 00:00 \(Asia/Kolkata\)) Tj ET
+BT /F1 9 Tf 42 761 Td (User timezone: Asia/Kolkata) Tj ET
+BT /F1 9 Tf 42 748 Td (Articles: 0) Tj ET
+BT /F1 6 Tf 42 735 Td () Tj ET
+BT /F1 12 Tf 42 722 Td (No articles were found for the selected date and topic preferences.) Tj ET
+BT /F1 8 Tf 42 28 Td (Page 1 of 1) Tj ET
 endstream
 endobj
 6 0 obj
-<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 7 0 R >>
-endobj
-7 0 obj
-<< /Length 3998 >>
-stream
-BT
-/F1 9 Tf 50 760 Td (KEYWORDS: Generative AI, Counterfeit Agency, Creative Work, Human-AI Collaboration, Provenance Transparency, Design Evaluation) Tj
-0 -14 Td (FINDINGS: Participants rated their AI-assisted concepts significantly higher in originality than expert panels did, despite feeling lower ownership over them. Furthermore, jurors scored identical concepts about one point higher when they believed the work was created by a human.) Tj
-0 -14 Td () Tj
-0 -14 Td (CATEGORY: Uncategorized) Tj
-0 -14 Td (TITLE: Benchmarking Small Language Models for Legal Retrieval-Augmented Generation: Structural Validity, Citation Compliance, and Inference Efficiency) Tj
-0 -14 Td (SOURCE: arXiv AI Research  PUBLISHED: 2026-12-03T00:00:00.0000000-05:00) Tj
-0 -14 Td (LINK: https://arxiv.org/abs/2612.01130) Tj
-0 -14 Td (SUMMARY: This study benchmarks five small language models in) Tj
-0 -14 Td (KEYWORDS: ) Tj
-0 -14 Td (FINDINGS: ) Tj
-0 -14 Td () Tj
-0 -14 Td (CATEGORY: Artificial Intelligence / Science of Science) Tj
-0 -14 Td (TITLE: Thousands of scientists find AI rarely says no in science) Tj
-0 -14 Td (SOURCE: arXiv AI Research  PUBLISHED: 2026-12-03T00:00:00.0000000-05:00) Tj
-0 -14 Td (LINK: https://arxiv.org/abs/2606.08251) Tj
-0 -14 Td (SUMMARY: A large-scale study of over 120,000 preprint authors evaluated hypotheses generated by large language models, revealing that AI models rarely propose null hypotheses or reject weak ideas compared to human scientists.) Tj
-0 -14 Td (KEYWORDS: Artificial Intelligence, Large Language Models, Scientific Discovery, Null Hypotheses, Expert Evaluation) Tj
-0 -14 Td (FINDINGS: LLMs rarely propose null hypotheses or challenge weak ideas, leading to a broader literature trend lacking null statements; furthermore, human scientists heavily favor familiar hypotheses, and an expert-trained reward model successfully outperformed current judge models by up to 27%.) Tj
-0 -14 Td () Tj
-0 -14 Td (CATEGORY: Artificial Intelligence / Environmental Sustainability) Tj
-0 -14 Td (TITLE: Beyond the Last Truffula Tree: SustainAI - A Water-Aware, Closed-Loop Framework for Environmentally Accountable AI) Tj
-0 -14 Td (SOURCE: arXiv AI Research  PUBLISHED: 2026-12-03T00:00:00.0000000-05:00) Tj
-0 -14 Td (LINK: https://arxiv.org/abs/2609.30747) Tj
-0 -14 Td (SUMMARY: The article introduces SustainAI, a water-aware, closed-loop framework designed to monitor and reduce the freshwater consumption of AI data centers by routing workloads based on regional water stress.) Tj
-0 -14 Td (KEYWORDS: SustainAI, Water Footprint, AI Sustainability, Data Centers, Regional Water Stress) Tj
-0 -14 Td (FINDINGS: Evaluations showed an 11.8-fold variation in stress-adjusted water use across geographically distributed data centers, and noted that 32% of computational resources were expended on generating incorrect health misinformation responses.) Tj
-0 -14 Td () Tj
-0 -14 Td (CATEGORY: Computer Science / Networking and Internet Architecture) Tj
-0 -14 Td (TITLE: AI-Aided and AI-Oriented Integrated Sensing, Communication, and Computation: A Survey) Tj
-0 -14 Td (SOURCE: arXiv AI Research  PUBLISHED: 2026-12-03T00:00:00.0000000-05:00) Tj
-0 -14 Td (LINK: https://arxiv.org/abs/2611.01521) Tj
-0 -14 Td (SUMMARY: This survey examines Integrated Sensing, Communication, and Computation [ISCC] for 6G networks through a dual perspective: AI-aided ISCC, where learning optimizes resource allocation, and AI-oriented ISCC, where the integrated infrastructure supports distributed intelligence and AI workloads.) Tj
-0 -14 Td (KEYWORDS: Integrated Sensing, Communication, and Computation, 6G Networks, Artificial Intelligence, Resource Optimization, Distributed Intelligence.) Tj
-0 -14 Td (FINDINGS: The survey demonstrates that co-designing AI and ISCC creates a virtuous cycle of mutual performance enhancement, outlines system architectures and evaluation practices, and identifies open research challenges for next-generation intelligent communication systems.) Tj
-0 -14 Td () Tj
-ET
-endstream
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 5 0 R 
 endobj
 xref
-0 8
+0 7
 0000000000 65535 f 
-0000000009 00000 n 
-0000000058 00000 n 
-0000000121 00000 n 
-0000000191 00000 n 
-0000000317 00000 n 
-0000006283 00000 n 
-0000006409 00000 n 
+0000000010 00000 n 
+0000000062 00000 n 
+0000000122 00000 n 
+0000000195 00000 n 
+0000000273 00000 n 
+0000000859 00000 n 
 trailer
-<< /Size 8 /Root 1 0 R >>
+<< /Size 7 /Root 1 0 R >>
 startxref
-10458
+996
 %%EOF

@@ -83,6 +83,8 @@
       <Variable x:TypeArguments="x:String" Name="userEmail" />
       <Variable x:TypeArguments="x:String" Name="timeZone" />
       <Variable x:TypeArguments="x:String" Name="deliveryTime" />
+      <Variable x:TypeArguments="x:String" Name="articleDatePreference" />
+      <Variable x:TypeArguments="x:String" Name="dateRangeLabel" />
       <Variable x:TypeArguments="sd:DataTable" Name="dt_SelectedSources" />
       <Variable x:TypeArguments="sd:DataTable" Name="dt_SelectedTopics" />
       <Variable x:TypeArguments="x:String" Name="statusPreferences" />
@@ -113,6 +115,7 @@
         <OutArgument x:TypeArguments="x:String" x:Key="out_UserEmail">[userEmail]</OutArgument>
         <OutArgument x:TypeArguments="x:String" x:Key="out_TimeZone">[timeZone]</OutArgument>
         <OutArgument x:TypeArguments="x:String" x:Key="out_DeliveryTime">[deliveryTime]</OutArgument>
+        <OutArgument x:TypeArguments="x:String" x:Key="out_ArticleDatePreference">[articleDatePreference]</OutArgument>
         <OutArgument x:TypeArguments="sd:DataTable" x:Key="out_dt_SelectedSources">[dt_SelectedSources]</OutArgument>
         <OutArgument x:TypeArguments="sd:DataTable" x:Key="out_dt_SelectedTopics">[dt_SelectedTopics]</OutArgument>
         <OutArgument x:TypeArguments="x:String" x:Key="out_StatusMessage">[statusPreferences]</OutArgument>
@@ -132,9 +135,13 @@
       <ui:InvokeWorkflowFile.Arguments>
         <InArgument x:TypeArguments="sd:DataTable" x:Key="in_dt_Articles">[dt_Articles]</InArgument>
         <InArgument x:TypeArguments="sd:DataTable" x:Key="in_dt_SelectedTopics">[dt_SelectedTopics]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_TimeZone">[timeZone]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_ArticleDatePreference">[articleDatePreference]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_EvaluationUtc">[&quot;&quot;]</InArgument>
         <OutArgument x:TypeArguments="sd:DataTable" x:Key="out_dt_FilteredArticles">[dt_FilteredArticles]</OutArgument>
         <OutArgument x:TypeArguments="x:Boolean" x:Key="out_FilterSucceeded">[filterSucceeded]</OutArgument>
         <OutArgument x:TypeArguments="x:String" x:Key="out_StatusMessage">[statusFilter]</OutArgument>
+        <OutArgument x:TypeArguments="x:String" x:Key="out_DateRangeLabel">[dateRangeLabel]</OutArgument>
       </ui:InvokeWorkflowFile.Arguments>
     </ui:InvokeWorkflowFile>
     <ui:LogMessage DisplayName="Log filtering status" sap:VirtualizedContainerService.HintSize="450,176.66666666666666" sap2010:WorkflowViewState.IdRef="LogMessage_3" Level="Info" Message="[statusFilter]" />
@@ -142,7 +149,7 @@
       <ui:InvokeWorkflowFile.Arguments>
         <InArgument x:TypeArguments="sd:DataTable" x:Key="in_dt_Articles">[dt_FilteredArticles]</InArgument>
         <InArgument x:TypeArguments="x:String" x:Key="in_GeminiSecretAssetName">[in_GeminiSecretAssetName]</InArgument>
-        <InArgument x:TypeArguments="x:String" x:Key="in_GeminiModel">[If(String.IsNullOrWhiteSpace(in_GeminiModel), "gemini-2.0-flash", in_GeminiModel)]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_GeminiModel">[If(String.IsNullOrWhiteSpace(in_GeminiModel), "gemini-3.5-flash-lite", in_GeminiModel)]</InArgument>
         <OutArgument x:TypeArguments="sd:DataTable" x:Key="out_dt_SummarizedArticles">[dt_SummarizedArticles]</OutArgument>
         <OutArgument x:TypeArguments="x:Boolean" x:Key="out_SummarySucceeded">[summarySucceeded]</OutArgument>
         <OutArgument x:TypeArguments="x:String" x:Key="out_StatusMessage">[statusSummary]</OutArgument>
@@ -162,6 +169,8 @@
         <InArgument x:TypeArguments="sd:DataTable" x:Key="in_dt_Articles">[dt_SummarizedArticles]</InArgument>
         <InArgument x:TypeArguments="x:String" x:Key="in_OutputPdfPath">[pdfPath]</InArgument>
         <InArgument x:TypeArguments="x:String" x:Key="in_DigestTitle">[If(String.IsNullOrWhiteSpace(in_DigestTitle), "Smart Research &amp; Technology Digest", in_DigestTitle)]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_DateRangeLabel">[dateRangeLabel]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_TimeZone">[timeZone]</InArgument>
         <OutArgument x:TypeArguments="x:Boolean" x:Key="out_PdfSucceeded">[pdfSucceeded]</OutArgument>
         <OutArgument x:TypeArguments="x:String" x:Key="out_StatusMessage">[statusPdf]</OutArgument>
       </ui:InvokeWorkflowFile.Arguments>
@@ -176,7 +185,7 @@
         <InArgument x:TypeArguments="x:String" x:Key="in_SmtpFrom">[in_SmtpFrom]</InArgument>
         <InArgument x:TypeArguments="x:String" x:Key="in_SmtpTo">[If(String.IsNullOrWhiteSpace(in_SmtpTo), userEmail, in_SmtpTo)]</InArgument>
         <InArgument x:TypeArguments="x:String" x:Key="in_EmailSubject">[If(String.IsNullOrWhiteSpace(in_DigestTitle), "Smart Research &amp; Technology Digest", in_DigestTitle)]</InArgument>
-        <InArgument x:TypeArguments="x:String" x:Key="in_EmailBody">[String.Join(Environment.NewLine, New String() {"Smart Research &amp; Technology Digest", statusSummary, statusPdf})]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_EmailBody">[String.Join(Environment.NewLine, New String() {If(String.IsNullOrWhiteSpace(in_DigestTitle), "Smart Research &amp; Technology Digest", in_DigestTitle), "Publication window: " &amp; If(String.IsNullOrWhiteSpace(dateRangeLabel), "Not available", dateRangeLabel), "Timezone: " &amp; If(String.IsNullOrWhiteSpace(timeZone), "UTC", timeZone), "Articles included: " &amp; If(dt_SummarizedArticles Is Nothing, "0", dt_SummarizedArticles.Rows.Count.ToString()), "", "About this digest: Curated research and technology articles filtered for your selected topics and publication date preference.", "Summary status: " &amp; statusSummary, "PDF status: " &amp; statusPdf})]</InArgument>
         <InArgument x:TypeArguments="x:String" x:Key="in_AttachmentPath">[pdfPath]</InArgument>
         <OutArgument x:TypeArguments="x:Boolean" x:Key="out_EmailSucceeded">[emailSucceeded]</OutArgument>
         <OutArgument x:TypeArguments="x:String" x:Key="out_StatusMessage">[statusEmail]</OutArgument>

@@ -13,6 +13,10 @@
     {
       "serviceDocument": ".entities/EntitiesStore.json",
       "namespace": "SmartResearchDigest"
+    },
+    {
+      "serviceDocument": ".entities\\EntitiesStore.json",
+      "namespace": "SmartResearchDigest"
     }
   ],
   "schemaVersion": "4.1",

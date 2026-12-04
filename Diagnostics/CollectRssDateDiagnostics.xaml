@@ -1,0 +1,89 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="Diagnostics_CollectRssDateDiagnostics" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="in_UserKey" Type="InArgument(x:String)" />
+    <x:Property Name="out_StatusMessage" Type="OutArgument(x:String)" />
+  </x:Members>
+  <sap2010:WorkflowViewState.IdRef>ActivityBuilder_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <scg:List x:TypeArguments="x:String" Capacity="16">
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Activities</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Globalization</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+    </scg:List>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <scg:List x:TypeArguments="AssemblyReference" Capacity="16">
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.Collections.Generic</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Globalization</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+    </scg:List>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="Collect RSS Date Diagnostics" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="x:Boolean" Name="userFound" />
+      <Variable x:TypeArguments="x:String" Name="userEmail" />
+      <Variable x:TypeArguments="x:String" Name="timeZone" />
+      <Variable x:TypeArguments="x:String" Name="deliveryTime" />
+      <Variable x:TypeArguments="x:String" Name="articleDatePreference" />
+      <Variable x:TypeArguments="sd:DataTable" Name="dt_SelectedSources" />
+      <Variable x:TypeArguments="sd:DataTable" Name="dt_SelectedTopics" />
+      <Variable x:TypeArguments="x:String" Name="statusPreferences" />
+      <Variable x:TypeArguments="sd:DataTable" Name="dt_Articles" />
+      <Variable x:TypeArguments="x:Boolean" Name="collectionSucceeded" />
+      <Variable x:TypeArguments="x:String" Name="statusCollection" />
+    </Sequence.Variables>
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Load preferences for diagnostics" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_1" UnSafe="False" WorkflowFileName="Workflows\Preferences\LoadUserPreferences.xaml">
+      <ui:InvokeWorkflowFile.Arguments>
+        <InArgument x:TypeArguments="x:String" x:Key="in_UserKey">[in_UserKey]</InArgument>
+        <OutArgument x:TypeArguments="x:Boolean" x:Key="out_UserFound">[userFound]</OutArgument>
+        <OutArgument x:TypeArguments="x:String" x:Key="out_UserEmail">[userEmail]</OutArgument>
+        <OutArgument x:TypeArguments="x:String" x:Key="out_TimeZone">[timeZone]</OutArgument>
+        <OutArgument x:TypeArguments="x:String" x:Key="out_DeliveryTime">[deliveryTime]</OutArgument>
+        <OutArgument x:TypeArguments="x:String" x:Key="out_ArticleDatePreference">[articleDatePreference]</OutArgument>
+        <OutArgument x:TypeArguments="sd:DataTable" x:Key="out_dt_SelectedSources">[dt_SelectedSources]</OutArgument>
+        <OutArgument x:TypeArguments="sd:DataTable" x:Key="out_dt_SelectedTopics">[dt_SelectedTopics]</OutArgument>
+        <OutArgument x:TypeArguments="x:String" x:Key="out_StatusMessage">[statusPreferences]</OutArgument>
+      </ui:InvokeWorkflowFile.Arguments>
+    </ui:InvokeWorkflowFile>
+    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Collect selected RSS feeds" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_2" UnSafe="False" WorkflowFileName="Workflows\Collection\CollectRssArticles.xaml">
+      <ui:InvokeWorkflowFile.Arguments>
+        <InArgument x:TypeArguments="sd:DataTable" x:Key="in_dt_SelectedSources">[dt_SelectedSources]</InArgument>
+        <OutArgument x:TypeArguments="sd:DataTable" x:Key="out_dt_Articles">[dt_Articles]</OutArgument>
+        <OutArgument x:TypeArguments="x:Boolean" x:Key="out_CollectionSucceeded">[collectionSucceeded]</OutArgument>
+        <OutArgument x:TypeArguments="x:String" x:Key="out_StatusMessage">[statusCollection]</OutArgument>
+      </ui:InvokeWorkflowFile.Arguments>
+    </ui:InvokeWorkflowFile>
+    <ui:InvokeCode ContinueOnError="{x:Null}" Code="Dim lines As New List(Of String)()&#xA;Dim parsedDates As New List(Of DateTimeOffset)()&#xA;Dim firstTen As New List(Of String)()&#xA;Dim distinctRaw As New HashSet(Of String)(StringComparer.OrdinalIgnoreCase)&#xA;Dim total As Integer = If(dt_Articles Is Nothing, 0, dt_Articles.Rows.Count)&#xA;Dim missing As Integer = 0&#xA;Dim invalid As Integer = 0&#xA;Dim userZone As TimeZoneInfo = TimeZoneInfo.Utc&#xA;Dim zoneLabel As String = If(String.IsNullOrWhiteSpace(timeZone), &quot;UTC&quot;, timeZone.Trim())&#xA;Try&#xA;  If Not String.IsNullOrWhiteSpace(timeZone) Then userZone = TimeZoneInfo.FindSystemTimeZoneById(timeZone.Trim())&#xA;Catch&#xA;  userZone = TimeZoneInfo.Utc&#xA;  zoneLabel = &quot;UTC (invalid configured timezone; fallback)&quot;&#xA;End Try&#xA;If dt_Articles IsNot Nothing AndAlso dt_Articles.Columns.Contains(&quot;PublishedDate&quot;) Then&#xA;  For Each row As DataRow In dt_Articles.Rows&#xA;    Dim raw As String = If(row.IsNull(&quot;PublishedDate&quot;), &quot;&quot;, row(&quot;PublishedDate&quot;).ToString().Trim())&#xA;    If firstTen.Count &lt; 10 Then firstTen.Add(raw)&#xA;    If String.IsNullOrWhiteSpace(raw) Then&#xA;      missing += 1&#xA;    Else&#xA;      Dim parsed As DateTimeOffset&#xA;      If DateTimeOffset.TryParse(raw, CultureInfo.InvariantCulture, DateTimeStyles.AllowWhiteSpaces Or DateTimeStyles.AssumeUniversal Or DateTimeStyles.AdjustToUniversal, parsed) Then&#xA;        parsedDates.Add(parsed.ToUniversalTime())&#xA;      Else&#xA;        invalid += 1&#xA;      End If&#xA;    End If&#xA;  Next&#xA;End If&#xA;Dim nowUtc As DateTimeOffset = DateTimeOffset.UtcNow&#xA;Dim localNow As DateTimeOffset = TimeZoneInfo.ConvertTime(nowUtc, userZone)&#xA;Dim preference As String = If(String.IsNullOrWhiteSpace(articleDatePreference), &quot;PreviousDay&quot;, articleDatePreference.Trim())&#xA;Dim startLocal As DateTime = localNow.Date.AddDays(-1)&#xA;Dim endLocal As DateTime = localNow.Date&#xA;If String.Equals(preference, &quot;CurrentDay&quot;, StringComparison.OrdinalIgnoreCase) Then&#xA;  startLocal = localNow.Date&#xA;  endLocal = localNow.DateTime&#xA;End If&#xA;Dim startUtc As DateTimeOffset = New DateTimeOffset(TimeZoneInfo.ConvertTimeToUtc(DateTime.SpecifyKind(startLocal, DateTimeKind.Unspecified), userZone))&#xA;Dim endUtc As DateTimeOffset = New DateTimeOffset(TimeZoneInfo.ConvertTimeToUtc(DateTime.SpecifyKind(endLocal, DateTimeKind.Unspecified), userZone))&#xA;Dim inRange As Integer = parsedDates.Where(Function(value) value &gt;= startUtc AndAlso value &lt; endUtc).Count()&#xA;lines.Add(&quot;User key: &quot; &amp; If(in_UserKey, &quot;&quot;))&#xA;lines.Add(&quot;User found: &quot; &amp; userFound.ToString())&#xA;lines.Add(&quot;Configured timezone: &quot; &amp; zoneLabel)&#xA;lines.Add(&quot;Article date preference: &quot; &amp; preference)&#xA;lines.Add(&quot;Total RSS articles: &quot; &amp; total.ToString(CultureInfo.InvariantCulture))&#xA;lines.Add(&quot;Parsed publication dates: &quot; &amp; parsedDates.Count.ToString(CultureInfo.InvariantCulture))&#xA;lines.Add(&quot;Missing publication dates: &quot; &amp; missing.ToString(CultureInfo.InvariantCulture))&#xA;lines.Add(&quot;Invalid publication dates: &quot; &amp; invalid.ToString(CultureInfo.InvariantCulture))&#xA;lines.Add(&quot;Earliest publication UTC: &quot; &amp; If(parsedDates.Count = 0, &quot;none&quot;, parsedDates.Min().ToString(&quot;o&quot;, CultureInfo.InvariantCulture)))&#xA;lines.Add(&quot;Latest publication UTC: &quot; &amp; If(parsedDates.Count = 0, &quot;none&quot;, parsedDates.Max().ToString(&quot;o&quot;, CultureInfo.InvariantCulture)))&#xA;lines.Add(&quot;Current UTC: &quot; &amp; nowUtc.ToString(&quot;o&quot;, CultureInfo.InvariantCulture))&#xA;lines.Add(&quot;Current local: &quot; &amp; localNow.ToString(&quot;o&quot;, CultureInfo.InvariantCulture))&#xA;lines.Add(&quot;Selected local range: &quot; &amp; startLocal.ToString(&quot;o&quot;, CultureInfo.InvariantCulture) &amp; &quot; to &quot; &amp; endLocal.ToString(&quot;o&quot;, CultureInfo.InvariantCulture))&#xA;lines.Add(&quot;Selected UTC range: &quot; &amp; startUtc.ToString(&quot;o&quot;, CultureInfo.InvariantCulture) &amp; &quot; to &quot; &amp; endUtc.ToString(&quot;o&quot;, CultureInfo.InvariantCulture))&#xA;lines.Add(&quot;Articles in selected UTC range: &quot; &amp; inRange.ToString(CultureInfo.InvariantCulture))&#xA;lines.Add(&quot;First 10 raw PublishedDate values:&quot;)&#xA;For index As Integer = 0 To firstTen.Count - 1&#xA;  lines.Add((index + 1).ToString(CultureInfo.InvariantCulture) &amp; &quot;. [&quot; &amp; firstTen(index) &amp; &quot;]&quot;)&#xA;Next&#xA;outStatus = String.Join(System.Environment.NewLine, lines)" DisplayName="Analyze collected publication dates" sap2010:WorkflowViewState.IdRef="InvokeCode_1">
+      <ui:InvokeCode.Arguments>
+        <InArgument x:TypeArguments="sd:DataTable" x:Key="dt_Articles">[dt_Articles]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="timeZone">[timeZone]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="articleDatePreference">[articleDatePreference]</InArgument>
+        <InArgument x:TypeArguments="x:Boolean" x:Key="userFound">[userFound]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_UserKey">[in_UserKey]</InArgument>
+        <OutArgument x:TypeArguments="x:String" x:Key="outStatus">[out_StatusMessage]</OutArgument>
+      </ui:InvokeCode.Arguments>
+    </ui:InvokeCode>
+    <ui:LogMessage DisplayName="Log date diagnostics" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[out_StatusMessage]" />
+  </Sequence>
+</Activity>
